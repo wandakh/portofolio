@@ -82,6 +82,7 @@ Tidak perlu build. Cukup sajikan foldernya:
 git clone [https://github.com/wandakh/portofolio.git](https://github.com/wandakh/portofolio.git)
 cd portofolio
 npx serve .
+```
 
 Lalu buka alamat yang muncul di terminal (biasanya `http://localhost:3000`).
 
