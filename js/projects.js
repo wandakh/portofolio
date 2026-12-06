@@ -1,0 +1,246 @@
+/* Proyek: carousel, tab Proyek/Sertifikat, filter role, animasi kartu */
+
+/* Tahap 1: carousel proyek + tombol Details */
+(() => {
+  const track = document.getElementById('proj-track');
+  if (!track) return;
+  const wrap = track.parentElement;
+  const prev = wrap.querySelector('.car-btn.prev'), next = wrap.querySelector('.car-btn.next');
+  const rm = ({ matches: false });
+  document.documentElement.classList.add('carousel-on');
+
+  /* Pop-up detail proyek: kartu tetap rapi dan sama tinggi */
+  const dlg = document.createElement('dialog');
+  dlg.className = 'proj-dialog';
+  dlg.setAttribute('aria-labelledby', 'pd-title');
+  dlg.innerHTML = '<div class="pd-box"><button type="button" class="pd-x" aria-label="Tutup detail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="pd-body"></div></div>';
+  (document.getElementById('proyek') || document.body).append(dlg);
+  const pdBody = dlg.querySelector('.pd-body');
+  const openDetail = card => {
+    const main = card.querySelector(':scope > div:first-child');
+    const pick = sel => { const n = card.querySelector(sel); return n ? n.cloneNode(true) : null; };
+    const title = pick('h3'); if (title) title.id = 'pd-title';
+    const desc = main && [...main.children].find(n => n.tagName === 'P' && !n.className);
+    const parts = [pick('.shot'), title, pick('.sub'), desc && desc.cloneNode(true), pick('ul'), pick('.meta'), pick('.tgs')];
+    const links = document.createElement('div');
+    links.className = 'proj-links';
+    card.querySelectorAll('.proj-links a').forEach(x => links.append(x.cloneNode(true)));
+    parts.push(links);
+    pdBody.replaceChildren(...parts.filter(Boolean));
+    dlg.showModal();
+    dlg.querySelector('.pd-box').scrollTop = 0;
+  };
+  dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('.pd-x')) dlg.close(); });
+
+  track.querySelectorAll('.proj').forEach((card, i) => {
+    const links = card.querySelector('.proj-links');
+    const list = card.querySelector('ul');
+    if (!links || !list) return;
+    const more = document.createElement('button');
+    more.type = 'button';
+    more.className = 'more';
+    more.setAttribute('aria-haspopup', 'dialog');
+    const label = document.createElement('span');
+    label.textContent = 'Details';
+    more.append(label);
+    more.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>');
+    more.addEventListener('click', () => openDetail(card));
+    links.prepend(more);
+  });
+
+  const step = () => {
+    const c = track.querySelector('.proj:not([hidden])');
+    return c ? c.getBoundingClientRect().width + (parseFloat(getComputedStyle(track).columnGap) || 24) : 320;
+  };
+  const update = () => {
+    const max = track.scrollWidth - track.clientWidth - 2;
+    prev.disabled = track.scrollLeft <= 2;
+    next.disabled = track.scrollLeft >= max;
+  };
+  const go = dir => track.scrollBy({ left: dir * step(), behavior: rm.matches ? 'auto' : 'smooth' });
+  prev.addEventListener('click', () => go(-1));
+  next.addEventListener('click', () => go(1));
+  track.addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update, { passive: true });
+  document.querySelectorAll('.chips button').forEach(b => b.addEventListener('click', () => {
+    track.scrollTo({ left: 0, behavior: 'auto' });
+    setTimeout(update, 0);
+  }));
+  update();
+})();
+
+/* Tab Proyek | Sertifikat */
+(() => {
+  const tabs = [...document.querySelectorAll('#proyek [role=tab]')];
+  if (!tabs.length) return;
+  const panels = Object.fromEntries(tabs.map(t => [t.dataset.tab, document.getElementById(t.getAttribute('aria-controls'))]));
+  const select = (name, focus) => {
+    tabs.forEach(t => {
+      const on = t.dataset.tab === name;
+      t.setAttribute('aria-selected', on);
+      t.tabIndex = on ? 0 : -1;
+      const pn = panels[t.dataset.tab];
+      pn.hidden = !on;
+      pn.classList.remove('tab-in');
+      if (on) { void pn.offsetWidth; pn.classList.add('tab-in'); if (focus) t.focus(); }
+    });
+    dispatchEvent(new Event('resize'));
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(t.dataset.tab));
+    t.addEventListener('keydown', e => {
+      const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (k) { e.preventDefault(); select(tabs[(i + k + tabs.length) % tabs.length].dataset.tab, true); }
+      else if (e.key === 'Home') { e.preventDefault(); select(tabs[0].dataset.tab, true); }
+      else if (e.key === 'End') { e.preventDefault(); select(tabs[tabs.length - 1].dataset.tab, true); }
+    });
+  });
+  const fromHash = () => {
+    if (location.hash === '#sertifikat') {
+      select('sertifikat');
+      document.getElementById('proyek').scrollIntoView({ behavior: 'auto' });
+    }
+  };
+  addEventListener('hashchange', fromHash);
+  fromHash();
+})();
+
+/* Tahap 3: animasi tab, kartu, dan Details */
+(() => {
+  const rm = ({ matches: false });
+  const tabsEl = document.querySelector('#proyek .tabs');
+  const track = document.getElementById('proj-track');
+  if (!tabsEl || !track) return;
+  const tabs = [...tabsEl.querySelectorAll('[role=tab]')];
+  const sel = () => tabs.findIndex(t => t.getAttribute('aria-selected') === 'true');
+
+  /* pill aktif yang meluncur */
+  const ind = document.createElement('span');
+  ind.className = 'tab-ind';
+  ind.setAttribute('aria-hidden', 'true');
+  tabsEl.prepend(ind);
+  const place = animate => {
+    const t = tabs[sel()];
+    if (!t) return;
+    if (!animate) ind.style.transition = 'none';
+    ind.style.width = t.offsetWidth + 'px';
+    ind.style.transform = `translateX(${t.offsetLeft}px)`;
+    if (!animate) { void ind.offsetWidth; ind.style.transition = ''; }
+  };
+  tabsEl.classList.add('has-ind');
+  place(false);
+  new ResizeObserver(() => place(false)).observe(tabsEl);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => place(false));
+
+  /* Details: tinggi daftar fitur membuka halus */
+  track.querySelectorAll('.proj ul').forEach(ul => {
+    const fx = document.createElement('div'), inner = document.createElement('div');
+    fx.className = 'fx'; inner.className = 'fx-in';
+    ul.before(fx); fx.append(inner); inner.append(ul);
+  });
+
+  /* kartu masuk bertahap */
+  const cards = () => [...track.querySelectorAll('.proj:not([hidden])')];
+  const replay = () => {
+    if (rm.matches) return;
+    cards().forEach((c, i) => { c.classList.remove('card-pre', 'card-in'); c.style.setProperty('--i', i); });
+    void track.offsetWidth;
+    cards().forEach(c => c.classList.add('card-in'));
+  };
+  if (!rm.matches && 'IntersectionObserver' in window) {
+    cards().forEach(c => c.classList.add('card-pre'));
+    const io = new IntersectionObserver(es => {
+      if (es.some(e => e.isIntersecting)) { replay(); io.disconnect(); }
+    }, { threshold: 0.2 });
+    io.observe(track);
+    setTimeout(() => track.querySelectorAll('.card-pre').forEach(c => c.classList.remove('card-pre')), 6000);
+  }
+  document.querySelectorAll('.chips button').forEach(b => b.addEventListener('click', () => setTimeout(replay, 0)));
+
+  /* arah geser panel + ulang animasi kartu saat kembali ke Proyek */
+  let prev = sel();
+  new MutationObserver(() => {
+    const i = sel();
+    if (i < 0 || i === prev) return;
+    const panel = document.getElementById(tabs[i].getAttribute('aria-controls'));
+    panel.style.setProperty('--dx', (i > prev ? 28 : -28) + 'px');
+    prev = i;
+    place(!rm.matches);
+    if (tabs[i].dataset.tab === 'proyek') setTimeout(replay, 0);
+  }).observe(tabsEl, { attributes: true, subtree: true, attributeFilter: ['aria-selected'] });
+})();
+
+/* A: pemilih role di hero menyaring proyek dan menyorot peran */
+(() => {
+  const roles = document.querySelector('.roles');
+  const q = document.querySelector('.q');
+  const note = document.getElementById('roles-note');
+  const cell = document.querySelector('.res tr td');
+  if (!roles || !q || !note || !cell || typeof Q === 'undefined') return;
+  const rm = ({ matches: false });
+  const btns = [...roles.querySelectorAll('button')];
+  const base = cell.textContent;
+  const terms = { web: 'Web development', db: 'desain database', ux: 'UI/UX' };
+  const names = { web: 'Web', db: 'Database', ux: 'UI/UX' };
+
+  const syncUI = r => {
+    btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.role === r));
+    cell.innerHTML = r ? base.replace(terms[r], '<mark class="rh">' + terms[r] + '</mark>') : base;
+    if (r) {
+      const n = document.querySelectorAll('.proj:not([hidden])').length;
+      note.innerHTML = 'Proyek disaring ke <b>' + names[r] + '</b> (' + n + '). <button type="button" class="roles-go">Lihat proyek</button>';
+      note.hidden = false;
+    } else { note.hidden = true; note.textContent = ''; }
+  };
+  const apply = r => {
+    q.innerHTML = r ? Q[r] : Q.db;
+    q.style.animation = 'none'; void q.offsetWidth; q.style.animation = '';
+    const chip = document.querySelector('.chips button[data-f="' + (r || 'all') + '"]');
+    if (chip && chip.getAttribute('aria-pressed') !== 'true') chip.click();
+    syncUI(r);
+  };
+  btns.forEach(b => b.addEventListener('click', () => apply(b.getAttribute('aria-pressed') === 'true' ? null : b.dataset.role)));
+  note.addEventListener('click', e => {
+    if (!e.target.closest('.roles-go')) return;
+    const tab = document.getElementById('tab-proyek');
+    if (tab && tab.getAttribute('aria-selected') !== 'true') tab.click();
+    document.getElementById('proyek').scrollIntoView({ behavior: rm.matches ? 'auto' : 'smooth' });
+  });
+  document.querySelectorAll('.chips button').forEach(c => c.addEventListener('click', () => syncUI(terms[c.dataset.f] ? c.dataset.f : null)));
+})();
+
+/* Tab Proyek/Sertifikat dan filter dijadikan satu baris */
+(() => {
+  const tabs = document.querySelector('#proyek .tabs'), panel = document.getElementById('panel-proyek');
+  const chips = panel && panel.querySelector('.chips');
+  if (!tabs || !chips) return;
+  const bar = document.createElement('div');
+  bar.className = 'pf-bar';
+  tabs.before(bar);
+  bar.append(tabs, chips);
+  const sync = () => { chips.hidden = panel.hidden; };
+  new MutationObserver(sync).observe(panel, { attributes: true, attributeFilter: ['hidden'] });
+  sync();
+})();
+
+/* Klik kartu proyek membuka tautan utamanya di tab baru */
+(() => {
+  document.querySelectorAll('#proyek .proj-track .proj').forEach(card => {
+    const link = card.querySelector('.proj-links a[href]');
+    if (!link) return;
+    const href = link.href, name = (card.querySelector('h3') || {}).textContent || 'proyek';
+    card.dataset.href = href;
+    card.tabIndex = 0;
+    card.setAttribute('role', 'link');
+    card.setAttribute('aria-label', name.trim() + ' (buka di tab baru)');
+    let sx = 0, sy = 0;
+    card.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; });
+    const open = () => window.open(href, '_blank', 'noopener');
+    card.addEventListener('click', e => {
+      if (e.target.closest('a, button')) return;
+      if (Math.abs(e.clientX - sx) > 6 || Math.abs(e.clientY - sy) > 6) return;
+      open();
+    });
+    card.addEventListener('keydown', e => { if (e.target === card && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(); } });
+  });
+})();
