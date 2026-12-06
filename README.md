@@ -79,10 +79,9 @@ Website portofolio pribadi yang aku buat untuk menunjukkan proyek web, desain da
 Tidak perlu build. Cukup sajikan foldernya:
 
 ```bash
-git clone https://github.com/wandakh/[ISI: nama repo].git
-cd [ISI: nama repo]
+git clone [https://github.com/wandakh/portofolio.git](https://github.com/wandakh/portofolio.git)
+cd portofolio
 npx serve .
-```
 
 Lalu buka alamat yang muncul di terminal (biasanya `http://localhost:3000`).
 
