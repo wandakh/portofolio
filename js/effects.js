@@ -10,7 +10,7 @@
   };
   addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(paint) } }, { passive: true });
   addEventListener('resize', paint); paint();
-  const rm = matchMedia('(prefers-reduced-motion: reduce)');
+  const rm = { get matches() { return !!(window.MOTION && window.MOTION.reduced()); } };
   const SEL = '.btn, .hbtn, .cp, .ct-send, .pg-btn, .qg-chips button, .pg-tabs button, .chips button, .tabs button, .car-btn, .roles button, .proj-links .more';
   document.addEventListener('pointerdown', e => {
     if (rm.matches || e.button) return;

@@ -549,17 +549,39 @@
         </form>
         </div>
         </div>
-        <div class="ct-card" id="komentar" aria-labelledby="cm-h">
-          <div class="cm-head"><span class="cm-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 01-12.2 7.5L3 20.5l1.6-5.2A8.5 8.5 0 1121 11.5z"/></svg></span><h3 class="ct-h" id="cm-h">Komentar <span class="cm-count" id="cm-count">(0)</span></h3></div>
-          <form id="cm-form" novalidate>
-            <div class="ct-f"><label for="cm-nama">Nama</label><input id="cm-nama" name="nama" type="text" maxlength="40" autocomplete="name" required></div>
-            <div class="ct-f"><label for="cm-isi">Komentar</label><textarea id="cm-isi" name="isi" rows="3" maxlength="300" required></textarea></div>
-            <p class="ct-err" id="cm-err" hidden></p>
-            <button type="submit" class="ct-send">Kirim komentar</button>
-          </form>
-          <ul class="cm-list" id="cm-list" aria-live="polite"></ul>
-          <p class="ct-status" id="cm-note"></p>
-        </div>
+        <details class="ct-card cm-drawer" id="komentar">
+          <summary class="cm-toggle">
+            <span class="cm-head">
+              <span class="cm-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 01-12.2 7.5L3 20.5l1.6-5.2A8.5 8.5 0 1121 11.5z"/></svg></span>
+              <span class="cm-meta">
+                <span class="ct-h" id="cm-h">Buku Tamu &amp; Komentar <span class="cm-count" id="cm-count">(0)</span></span>
+                <small class="cm-sub">Lihat atau tinggalkan catatan singkat untuk portofolio ini</small>
+              </span>
+            </span>
+            <span class="cm-pill" aria-hidden="true">
+              <span class="cm-pill-open">Buka</span>
+              <span class="cm-pill-close">Tutup</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+            </span>
+          </summary>
+          <div class="cm-panel">
+            <form id="cm-form" novalidate>
+              <div class="ct-f"><label for="cm-nama">Nama</label><input id="cm-nama" name="nama" type="text" maxlength="40" autocomplete="name" required></div>
+              <div class="ct-f"><label for="cm-isi">Komentar</label><textarea id="cm-isi" name="isi" rows="3" maxlength="300" required></textarea></div>
+              <p class="ct-err" id="cm-err" hidden></p>
+              <button type="submit" class="ct-send">Kirim komentar</button>
+              <p class="ct-status" id="cm-note" aria-live="polite"></p>
+            </form>
+            <ul class="cm-list" id="cm-list" aria-live="polite"></ul>
+          </div>
+        </details>
+    </div>
+    <div class="ft-bar">
+      <p>&copy; 2026 Wanda Khoirunnisa · Dibangun dari HTML, CSS, dan JavaScript.</p>
+      <div class="ft-actions">
+        <button type="button" class="ft-motion" id="motion-toggle" aria-pressed="false">Animasi: Aktif</button>
+        <a class="ft-top" href="#intro">Kembali ke atas</a>
+      </div>
     </div>
   </footer>
 

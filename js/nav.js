@@ -4,7 +4,7 @@
   if (!nav) return;
   const links = [...nav.querySelectorAll('a')];
   const ind = nav.querySelector('.pnav-ind');
-  const rm = matchMedia('(prefers-reduced-motion: reduce)');
+  const rm = { get matches() { return !!(window.MOTION && window.MOTION.reduced()); } };
   const blocks = links.map(a => document.getElementById(a.dataset.target));
   let cur = -1, ticking = false, forced = null, forceTimer = 0;
   const release = () => { forced = null; clearTimeout(forceTimer); };

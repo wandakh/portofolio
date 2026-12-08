@@ -4,7 +4,7 @@
   const skills = [...document.querySelectorAll('.tg-link')];
   const track = document.getElementById('proj-track');
   if (!out || !skills.length || !track) return;
-  const rm = matchMedia('(prefers-reduced-motion: reduce)');
+  const rm = { get matches() { return !!(window.MOTION && window.MOTION.reduced()); } };
 
   const goTo = name => {
     const tab = document.getElementById('tab-proyek');

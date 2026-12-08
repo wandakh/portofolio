@@ -2,28 +2,69 @@
 
 const Q = { web: "<i>&lt;</i>h1<i>&gt;</i> Wanda Khoirunnisa <i>&lt;/</i>h1<i>&gt;</i> <b>/* siap magang */</b>", db: "<i>SELECT</i> * <i>FROM</i> wanda <i>WHERE</i> status = <b>'siap magang'</b>;", ux: "User flow: <i>Landing</i> → <i>Proyek</i> → <i>Pengalaman</i> → <b>Hubungi saya</b>" };
 const setM = m => { if (!Q[m]) return; document.body.dataset.m = m; document.querySelector('.q').innerHTML = Q[m]; document.querySelectorAll('.sw button').forEach(y => y.setAttribute('aria-pressed', y.dataset.m === m)) }; document.querySelectorAll('.sw button').forEach(x => x.addEventListener('click', () => { setM(x.dataset.m); location.hash = x.dataset.m }));
-const rmPref = matchMedia('(prefers-reduced-motion: reduce)');
+/* Animasi aktif secara default (owner override R-37); pengunjung dapat mematikannya lewat tombol sub-footer */
+const MOTION = window.MOTION = {
+  reduced: () => document.documentElement.classList.contains('reduce-motion'),
+  set(reduce) {
+    document.documentElement.classList.toggle('reduce-motion', reduce);
+    try { localStorage.setItem('wk-motion', reduce ? 'reduce' : 'full'); } catch (e) {}
+    const btn = document.getElementById('motion-toggle');
+    if (btn) {
+      btn.setAttribute('aria-pressed', reduce);
+      btn.textContent = reduce ? 'Animasi: Minimal' : 'Animasi: Aktif';
+    }
+    dispatchEvent(new Event('motionchange'));
+  }
+};
+try {
+  if (localStorage.getItem('wk-motion') === 'reduce') document.documentElement.classList.add('reduce-motion');
+} catch (e) {}
+const rmPref = { get matches() { return MOTION.reduced(); } };
+(() => {
+  const btn = document.getElementById('motion-toggle');
+  if (!btn) return;
+  const syncBtn = () => {
+    const r = MOTION.reduced();
+    btn.setAttribute('aria-pressed', r);
+    btn.textContent = r ? 'Animasi: Minimal' : 'Animasi: Aktif';
+  };
+  btn.addEventListener('click', () => MOTION.set(!MOTION.reduced()));
+  syncBtn();
+})();
 let glideId = 0;
 const smoothTo = target => {
   const el = document.querySelector(target); if (!el) return;
-  el.querySelectorAll('.rv:not(.in)').forEach(n => n.classList.add('in'));
   const de = document.documentElement, id = ++glideId;
   const pad = parseFloat(getComputedStyle(de).scrollPaddingTop) || 0;
   const y0 = scrollY, y1 = Math.max(0, Math.min(el.getBoundingClientRect().top + y0 - pad, de.scrollHeight - innerHeight));
-  if (rmPref.matches || y1 === y0) { scrollTo(0, y1); return }
+  const revealAll = () => el.querySelectorAll('.rv:not(.in)').forEach(n => n.classList.add('in'));
+  if (rmPref.matches || y1 === y0) { scrollTo(0, y1); revealAll(); return }
+  const rvs = [...el.querySelectorAll('.rv')];
+  rvs.forEach(n => n.classList.remove('in'));
+  let revealed = false;
   const dist = y1 - y0, dur = Math.min(1100, 520 + Math.abs(dist) * .16), t0 = performance.now();
   const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-  const stop = () => { glideId++; };
+  const stop = () => { glideId++; revealAll(); };
   ['wheel', 'touchstart', 'keydown'].forEach(ev => addEventListener(ev, stop, { once: true, passive: true }));
   de.style.scrollBehavior = 'auto';
   const step = now => {
     if (id !== glideId) { de.style.scrollBehavior = ''; return }
     const t = Math.min(1, (now - t0) / dur);
     scrollTo(0, y0 + dist * ease(t));
-    if (t < 1) requestAnimationFrame(step); else de.style.scrollBehavior = '';
+    if (!revealed && t >= 0.72) { revealed = true; revealAll(); }
+    if (t < 1) requestAnimationFrame(step); else { de.style.scrollBehavior = ''; revealAll(); }
   };
   requestAnimationFrame(step);
 };
+document.querySelectorAll('a[href^="#"]:not(.pnav a):not(.skip)').forEach(a => {
+  a.addEventListener('click', e => {
+    const href = a.getAttribute('href');
+    if (href && href.length > 1 && document.querySelector(href)) {
+      e.preventDefault();
+      smoothTo(href);
+    }
+  });
+});
 document.body.dataset.m = 'mix'; document.querySelector('.q').innerHTML = Q.db;
 (() => {
   const tg = { 'Visual Data': 'web db', 'Catering Database': 'db', 'Nugasin': 'ux' }; document.querySelectorAll('.proj').forEach(p => p.dataset.t = tg[p.querySelector('h3').textContent] || '');
@@ -36,7 +77,7 @@ const cp = document.querySelector('.cp'); cp.addEventListener('click', async () 
 /* Playground: tab, misi query, ERD yang bisa diseret, user flow */
 (() => {
   const root = document.getElementById('playground'); if (!root) return;
-  const rm = matchMedia('(prefers-reduced-motion: reduce)');
+  const rm = rmPref;
   const tabs = [...root.querySelectorAll('.pg-tabs [role=tab]')];
   const panels = { query: document.getElementById('pg-query'), erd: document.getElementById('pg-erd'), flow: document.getElementById('pg-flow') };
   let cur = 'query';
@@ -217,15 +258,35 @@ d.addEventListener('click', e => { if (e.target === d || e.target.classList.cont
 d.addEventListener('close', () => { if (lbOpener && typeof lbOpener.focus === 'function') { lbOpener.focus(); lbOpener = null; } });
 
 (() => {
-  const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!rm && 'IntersectionObserver' in window) {
+  const rvNodes = [...document.querySelectorAll('section h2,footer h2,.proj,.tl>li,#keahlian dl div,.certs button,.cert-t,.cg,.qp,.art,.about>*,.ab-highlights li,.xp-h,.xp-item,.ab-facts,.ct-card,.ct-row')];
+  let io = null;
+  const setupReveal = () => {
+    if (rmPref.matches || !('IntersectionObserver' in window)) {
+      document.documentElement.classList.remove('js');
+      if (io) { io.disconnect(); io = null; }
+      rvNodes.forEach(el => el.classList.add('in'));
+      return;
+    }
     document.documentElement.classList.add('js');
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { threshold: .12 });
-    document.querySelectorAll('section h2,footer h2,.proj,.tl>li,#keahlian dl div,.certs button,.cert-t,.cg,.qp,.art,.about>*,.xp-h,.xp-item,.ab-facts,.ct-card').forEach(el => {
-      if (el.matches('.xp-item,.about>*,.ct-card')) el.style.setProperty('--d', ([...el.parentElement.children].indexOf(el) * .1) + 's');
-      el.classList.add('rv'); io.observe(el)
+    if (io) io.disconnect();
+    io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+    rvNodes.forEach(el => {
+      if (el.matches('.xp-item,.about>*,.ct-card,.ab-highlights li,.ct-row')) el.style.setProperty('--d', ([...el.parentElement.children].indexOf(el) * .08) + 's');
+      el.classList.add('rv');
+      if (!el.classList.contains('in')) io.observe(el);
     });
-  }
+  };
+  setupReveal();
+  addEventListener('motionchange', () => {
+    setupReveal();
+    if (rmPref.matches) {
+      if (gridBg) gridBg.style.maskPosition = gridBg.style.webkitMaskPosition = '';
+      heroItems.forEach(el => { el.style.transform = ''; });
+      secHeadings.forEach(h => { h.style.transform = ''; });
+      projCards.forEach(c => { const img = c.querySelector('.shot img'); if (img) img.style.transform = ''; });
+    }
+    updateScroll();
+  });
 
   const dotNav = document.getElementById('dot-nav');
   const dotRailFill = document.getElementById('dot-rail-fill');
@@ -336,7 +397,7 @@ d.addEventListener('close', () => { if (lbOpener && typeof lbOpener.focus === 'f
       if (pFill) pFill.style.transform = `scaleX(${cardProg.toFixed(4)})`;
       if (pPct) pPct.textContent = `${Math.round(cardProg * 100)}%`;
 
-      if (!rm) {
+      if (!rmPref.matches) {
         const img = card.querySelector('.shot img');
         if (img && rect.bottom > -80 && rect.top < vh + 80) {
           const isMobile = window.innerWidth <= 820;
@@ -347,8 +408,8 @@ d.addEventListener('close', () => { if (lbOpener && typeof lbOpener.focus === 'f
       }
     });
 
-    // 4. Multi-Layer Responsive Parallax (Grid, Orbs, Hero Tokens, Headings)
-    if (!rm) {
+    // Multi-layer parallax for contour grid, hero tokens, and section headings
+    if (!rmPref.matches) {
       const isMobile = window.innerWidth <= 820;
       const mobileScale = isMobile ? 0.52 : 1;
 

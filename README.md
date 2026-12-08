@@ -18,19 +18,17 @@
 
 ## Tentang
 
-Website portofolio pribadi yang aku buat untuk menunjukkan proyek web, desain database, dan UI/UX. Desainnya berangkat dari portofolio Figma-ku sendiri dengan identitas visual bertema database dan terminal, bukan template. Saat ini aku mencari magang di bidang web, backend, full stack, atau UI/UX.
-
-[ISI: 1-2 kalimat cerita pribadi, misalnya kenapa memilih gaya visual ini]
+Website portofolio pribadi yang aku buat untuk menunjukkan proyek web, desain database, dan UI/UX. Desainnya berangkat dari portofolio Figma-ku sendiri dengan identitas visual bertema database dan terminal, bukan template. Gaya visual ini kupilih supaya struktur halamannya langsung mencerminkan hal yang paling sering kukerjakan: merancang tabel, query SQL, dan antarmuka yang tetap mudah dibaca. Saat ini aku mencari magang di bidang web, backend, full stack, atau UI/UX.
 
 ## Fitur
 
-- **Mode hero** yang bisa diganti antara web, database, dan UI/UX, lengkap dengan filter proyek berdasarkan peran
-- **Proyek & sertifikat** dalam satu tab, dengan carousel kartu proyek dan filter teknologi
-- **Keahlian interaktif**: klik satu skill untuk melihat proyek yang memakainya
-- **Playground** dengan tiga tab: Query SQL, ERD, dan User Flow
-- **Timeline pengalaman** yang rinciannya terbuka per item
-- **Form kontak** (Web3Forms) dan **kolom komentar publik** (Supabase)
-- Responsif, ramah aksesibilitas (skip link, focus state, label ARIA), dan efek gerak yang halus
+- **Hero langsung informatif** dengan query SQL khas, ringkasan peran, status ketersediaan magang, dan tautan cepat ke proyek serta CV
+- **Proyek dengan studi kasus terstruktur & lightbox zoom**: latar belakang, pendekatan, fitur utama, hasil nyata, serta tab sertifikat dengan pratinjau penuh
+- **Keahlian interaktif**: klik satu skill berangka untuk melompat ke proyek yang memakainya
+- **Playground** dengan tiga tab: Query SQL, ERD interaktif, dan simulasi User Flow
+- **Pengalaman & pendidikan** dengan rincian accordion dan item terbaru terbuka default
+- **Form kontak** (Web3Forms) dan **buku tamu/komentar** (Supabase) dalam panel lipat agar fokus kontak tetap rapi
+- Responsif, ramah aksesibilitas (skip link, focus state, dukungan `prefers-reduced-motion`, label ARIA)
 
 ## Proyek yang ditampilkan
 
@@ -79,7 +77,7 @@ Website portofolio pribadi yang aku buat untuk menunjukkan proyek web, desain da
 Tidak perlu build. Cukup sajikan foldernya:
 
 ```bash
-git clone [https://github.com/wandakh/portofolio.git](https://github.com/wandakh/portofolio.git)
+git clone https://github.com/wandakh/portofolio.git
 cd portofolio
 npx serve .
 ```

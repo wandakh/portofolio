@@ -2,7 +2,7 @@
 (() => {
   const items = [...document.querySelectorAll('.xp-item[data-acc]')];
   if (!items.length) return;
-  const rm = matchMedia('(prefers-reduced-motion: reduce)');
+  const rm = { get matches() { return !!(window.MOTION && window.MOTION.reduced()); } };
   document.documentElement.classList.add('xp-js');
   const setActive = target => items.forEach((li, i) => {
     const on = li === target;

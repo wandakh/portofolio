@@ -4,7 +4,7 @@
   if (!track) return;
   const wrap = track.parentElement;
   const prev = wrap.querySelector('.car-btn.prev'), next = wrap.querySelector('.car-btn.next');
-  const rm = matchMedia('(prefers-reduced-motion: reduce)');
+  const rm = { get matches() { return !!(window.MOTION && window.MOTION.reduced()); } };
   document.documentElement.classList.add('carousel-on');
 
   /* Pop-up detail proyek menjaga tinggi kartu tetap seragam */
@@ -151,7 +151,7 @@
 
 /* Animasi indikator tab dan masuk kartu proyek */
 (() => {
-  const rm = matchMedia('(prefers-reduced-motion: reduce)');
+  const rm = { get matches() { return !!(window.MOTION && window.MOTION.reduced()); } };
   const tabsEl = document.querySelector('#proyek .tabs');
   const track = document.getElementById('proj-track');
   if (!tabsEl || !track) return;
@@ -221,7 +221,7 @@
   const note = document.getElementById('roles-note');
   const cell = document.querySelector('.res tr td');
   if (!roles || !q || !note || !cell || typeof Q === 'undefined') return;
-  const rm = matchMedia('(prefers-reduced-motion: reduce)');
+  const rm = { get matches() { return !!(window.MOTION && window.MOTION.reduced()); } };
   const btns = [...roles.querySelectorAll('button')];
   const base = cell.textContent;
   const terms = { web: 'Web development', db: 'desain database', ux: 'UI/UX' };

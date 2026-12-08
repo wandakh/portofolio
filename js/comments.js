@@ -1,9 +1,6 @@
-/* Komentar pengunjung (Supabase) */
-
-/* Komentar. URL dan publishable key Supabase ada di js/config.js.
-   Kalau dikosongkan di sana, komentar hanya tersimpan di browser pengunjung itu sendiri. */
+/* Komentar pengunjung lewat Supabase (fallback ke localStorage jika konfigurasi kosong) */
 (() => {
-  const CFG = window.SITE_CONFIG.supabase; // lihat js/config.js
+  const CFG = window.SITE_CONFIG.supabase;
   const form = document.getElementById('cm-form');
   if (!form) return;
   const list = document.getElementById('cm-list'), count = document.getElementById('cm-count');
@@ -57,7 +54,19 @@
       top.append(b, t); body.append(top, p); li.append(av, body); list.append(li);
     });
   };
-  const refresh = () => load().then(render).catch(() => { list.replaceChildren(); note.textContent = 'Komentar belum bisa dimuat. Coba muat ulang halaman.'; });
+  const showState = msg => {
+    list.replaceChildren();
+    const li = document.createElement('li');
+    li.className = 'cm-empty';
+    li.textContent = msg;
+    list.append(li);
+  };
+  const refresh = () => {
+    showState('Memuat komentar...');
+    return load().then(render).catch(() => {
+      showState('Komentar belum bisa dimuat. Coba muat ulang halaman.');
+    });
+  };
 
   form.addEventListener('submit', async e => {
     e.preventDefault();
