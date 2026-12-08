@@ -1,9 +1,8 @@
-/* Pengalaman: satu item aktif, rincian terbuka */
-
-/* Pengalaman: satu item aktif, rinciannya terbuka */
+/* Pengalaman: item pertama terbuka agar isi langsung terbaca saat skimming */
 (() => {
   const items = [...document.querySelectorAll('.xp-item[data-acc]')];
   if (!items.length) return;
+  const rm = matchMedia('(prefers-reduced-motion: reduce)');
   document.documentElement.classList.add('xp-js');
   const setActive = target => items.forEach((li, i) => {
     const on = li === target;
@@ -17,10 +16,10 @@
     li.querySelector('.xp-btn').addEventListener('click', () => {
       const open = !li.classList.contains('is-active');
       setActive(open ? li : null);
-      if (open) setTimeout(() => { const l = li.parentElement; if (l.scrollHeight > l.clientHeight) l.scrollTo({ top: Math.max(0, li.offsetTop - 12), behavior: ({ matches: false }).matches ? 'auto' : 'smooth' }); }, 420);
+      if (open) setTimeout(() => { const l = li.parentElement; if (l.scrollHeight > l.clientHeight) l.scrollTo({ top: Math.max(0, li.offsetTop - 12), behavior: rm.matches ? 'auto' : 'smooth' }); }, 420);
     });
   });
-  setActive(null);
+  setActive(items[0]);
   const list = document.getElementById('xp-exp');
   if (list) {
     const edge = () => list.classList.toggle('at-end', list.scrollTop + list.clientHeight >= list.scrollHeight - 4);

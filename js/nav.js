@@ -1,12 +1,10 @@
-/* Navigasi melayang + scroll cue */
-
-/* B: pill navigasi melayang dengan indikator yang meluncur */
+/* Navigasi pill melayang dengan indikator aktif dan scroll cue */
 (() => {
   const nav = document.getElementById('pnav');
   if (!nav) return;
   const links = [...nav.querySelectorAll('a')];
   const ind = nav.querySelector('.pnav-ind');
-  const rm = ({ matches: false });
+  const rm = matchMedia('(prefers-reduced-motion: reduce)');
   const blocks = links.map(a => document.getElementById(a.dataset.target));
   let cur = -1, ticking = false, forced = null, forceTimer = 0;
   const release = () => { forced = null; clearTimeout(forceTimer); };

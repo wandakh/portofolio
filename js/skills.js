@@ -1,12 +1,10 @@
-/* Keahlian yang bisa diklik */
-
-/* Keahlian yang bisa diklik: tampilkan proyek yang memakainya */
+/* Keahlian yang bisa diklik untuk melompat ke proyek pemakainya */
 (() => {
   const out = document.getElementById('sk-out');
   const skills = [...document.querySelectorAll('.tg-link')];
   const track = document.getElementById('proj-track');
   if (!out || !skills.length || !track) return;
-  const rm = ({ matches: false });
+  const rm = matchMedia('(prefers-reduced-motion: reduce)');
 
   const goTo = name => {
     const tab = document.getElementById('tab-proyek');

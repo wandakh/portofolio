@@ -2,13 +2,15 @@
 
 const Q = { web: "<i>&lt;</i>h1<i>&gt;</i> Wanda Khoirunnisa <i>&lt;/</i>h1<i>&gt;</i> <b>/* siap magang */</b>", db: "<i>SELECT</i> * <i>FROM</i> wanda <i>WHERE</i> status = <b>'siap magang'</b>;", ux: "User flow: <i>Landing</i> → <i>Proyek</i> → <i>Pengalaman</i> → <b>Hubungi saya</b>" };
 const setM = m => { if (!Q[m]) return; document.body.dataset.m = m; document.querySelector('.q').innerHTML = Q[m]; document.querySelectorAll('.sw button').forEach(y => y.setAttribute('aria-pressed', y.dataset.m === m)) }; document.querySelectorAll('.sw button').forEach(x => x.addEventListener('click', () => { setM(x.dataset.m); location.hash = x.dataset.m }));
+const rmPref = matchMedia('(prefers-reduced-motion: reduce)');
 let glideId = 0;
 const smoothTo = target => {
   const el = document.querySelector(target); if (!el) return;
+  el.querySelectorAll('.rv:not(.in)').forEach(n => n.classList.add('in'));
   const de = document.documentElement, id = ++glideId;
   const pad = parseFloat(getComputedStyle(de).scrollPaddingTop) || 0;
   const y0 = scrollY, y1 = Math.max(0, Math.min(el.getBoundingClientRect().top + y0 - pad, de.scrollHeight - innerHeight));
-  if (({ matches: false }).matches || y1 === y0) { scrollTo(0, y1); return }
+  if (rmPref.matches || y1 === y0) { scrollTo(0, y1); return }
   const dist = y1 - y0, dur = Math.min(1100, 520 + Math.abs(dist) * .16), t0 = performance.now();
   const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   const stop = () => { glideId++; };
@@ -34,7 +36,7 @@ const cp = document.querySelector('.cp'); cp.addEventListener('click', async () 
 /* Playground: tab, misi query, ERD yang bisa diseret, user flow */
 (() => {
   const root = document.getElementById('playground'); if (!root) return;
-  const rm = ({ matches: false });
+  const rm = matchMedia('(prefers-reduced-motion: reduce)');
   const tabs = [...root.querySelectorAll('.pg-tabs [role=tab]')];
   const panels = { query: document.getElementById('pg-query'), erd: document.getElementById('pg-erd'), flow: document.getElementById('pg-flow') };
   let cur = 'query';
@@ -54,7 +56,7 @@ const cp = document.querySelector('.cp'); cp.addEventListener('click', async () 
     });
   });
 
-  /* ---------- Query ---------- */
+  // Query playground
   const SCHEMA = { wanda: ['id', 'nama', 'kampus', 'status'], pengalaman: ['id', 'wanda_id', 'posisi', 'tempat', 'periode'], proyek: ['id', 'wanda_id', 'nama', 'peran', 'tools'], sertifikat: ['id', 'wanda_id', 'judul'], keahlian: ['id', 'wanda_id', 'kategori', 'skill'] };
   const MISI = [
     { t: 'Tampilkan semua nama proyek.', ans: ['nama', 'proyek'], slots: [['Kolom', ['tools', 'nama', 'tempat']], ['Tabel', ['pengalaman', 'proyek', 'keahlian']]], res: [['nama'], [['Visual Data'], ['Catering Database'], ['Nugasin']]] },
@@ -111,7 +113,7 @@ const cp = document.querySelector('.cp'); cp.addEventListener('click', async () 
   nextB.addEventListener('click', () => { mi = mi < MISI.length - 1 ? mi + 1 : 0; load(); mEl.scrollIntoView({ block: 'nearest', behavior: rm.matches ? 'auto' : 'smooth' }) });
   load();
 
-  /* ---------- ERD ---------- */
+  // ERD playground
   const NS = 'http://www.w3.org/2000/svg', W = 200, HH = 30, RH = 26, VW = 900, VH = 400;
   const TB = [['wanda', 350, 120, ['id PK', 'nama', 'kampus', 'status']], ['pengalaman', 20, 10, ['id PK', 'wanda_id FK', 'posisi', 'tempat', 'periode']], ['proyek', 20, 210, ['id PK', 'wanda_id FK', 'nama', 'peran', 'tools']], ['sertifikat', 680, 10, ['id PK', 'wanda_id FK', 'judul']], ['keahlian', 680, 210, ['id PK', 'wanda_id FK', 'kategori', 'skill']]];
   const svg = el('er-svg'), rows = {}, pos = {}, home = {};
@@ -170,7 +172,7 @@ const cp = document.querySelector('.cp'); cp.addEventListener('click', async () 
   el('er-reset').addEventListener('click', () => { TB.forEach(([n]) => { pos[n] = home[n].slice() }); draw() });
   draw();
 
-  /* ---------- User Flow ---------- */
+  // User flow playground
   const trk = el('fl-track'), steps = [...trk.querySelectorAll('.fl-s')], arrs = [...trk.querySelectorAll('.fl-arr')], curEl = el('fl-cur'), capEl = el('fl-cap'), playB = el('fl-play');
   const CAP = ['<b>1. Landing.</b> Pengunjung tiba di halaman awal dan membaca siapa Wanda.', '<b>2. Proyek.</b> Dari tombol di halaman awal, pengunjung melihat kartu proyek dan tautan GitHub atau Figma.', '<b>3. Kontak.</b> Kalau cocok, pengunjung menyalin email atau menghubungi Wanda.'];
   let step = 0, paused = rm.matches, timer = null, inView = false;
@@ -198,12 +200,19 @@ const cp = document.querySelector('.cp'); cp.addEventListener('click', async () 
 })();
 
 const d = document.getElementById('dlg'), b = document.getElementById('big');
-document.querySelectorAll('.certs button').forEach(x => x.addEventListener('click', () => { const i = x.querySelector('img'); b.src = x.dataset.full || i.src; b.alt = i.alt; d.showModal() }));
-d.addEventListener('click', e => { if (e.target === d || e.target.classList.contains('x')) d.close() });
+let certOpener = null;
+document.querySelectorAll('.certs button').forEach(x => x.addEventListener('click', () => {
+  certOpener = x;
+  const i = x.querySelector('img');
+  b.src = x.dataset.full || i.src;
+  b.alt = i.alt;
+  d.showModal();
+}));
+d.addEventListener('click', e => { if (e.target === d || e.target.classList.contains('x')) d.close(); });
+d.addEventListener('close', () => { if (certOpener) { certOpener.focus(); certOpener = null; } });
 
-/* Right-Side Dot Scroll Progress + Scroll-Driven Elements + Multi-Layer Responsive Parallax */
 (() => {
-  const rm = ({ matches: false }).matches;
+  const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!rm && 'IntersectionObserver' in window) {
     document.documentElement.classList.add('js');
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { threshold: .12 });

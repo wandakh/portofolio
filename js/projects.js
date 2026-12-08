@@ -1,22 +1,22 @@
-/* Proyek: carousel, tab Proyek/Sertifikat, filter role, animasi kartu */
-
-/* Tahap 1: carousel proyek + tombol Details */
+/* Carousel proyek, tab Proyek/Sertifikat, dan filter peran */
 (() => {
   const track = document.getElementById('proj-track');
   if (!track) return;
   const wrap = track.parentElement;
   const prev = wrap.querySelector('.car-btn.prev'), next = wrap.querySelector('.car-btn.next');
-  const rm = ({ matches: false });
+  const rm = matchMedia('(prefers-reduced-motion: reduce)');
   document.documentElement.classList.add('carousel-on');
 
-  /* Pop-up detail proyek: kartu tetap rapi dan sama tinggi */
+  /* Pop-up detail proyek menjaga tinggi kartu tetap seragam */
   const dlg = document.createElement('dialog');
   dlg.className = 'proj-dialog';
   dlg.setAttribute('aria-labelledby', 'pd-title');
   dlg.innerHTML = '<div class="pd-box"><button type="button" class="pd-x" aria-label="Tutup detail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="pd-body"></div></div>';
   (document.getElementById('proyek') || document.body).append(dlg);
   const pdBody = dlg.querySelector('.pd-body');
-  const openDetail = card => {
+  let lastOpener = null;
+  const openDetail = (card, opener) => {
+    lastOpener = opener || document.activeElement;
     const main = card.querySelector(':scope > div:first-child');
     const pick = sel => { const n = card.querySelector(sel); return n ? n.cloneNode(true) : null; };
     const title = pick('h3'); if (title) title.id = 'pd-title';
@@ -31,6 +31,7 @@
     dlg.querySelector('.pd-box').scrollTop = 0;
   };
   dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('.pd-x')) dlg.close(); });
+  dlg.addEventListener('close', () => { if (lastOpener && typeof lastOpener.focus === 'function') { lastOpener.focus(); lastOpener = null; } });
 
   track.querySelectorAll('.proj').forEach((card, i) => {
     const links = card.querySelector('.proj-links');
@@ -41,10 +42,10 @@
     more.className = 'more';
     more.setAttribute('aria-haspopup', 'dialog');
     const label = document.createElement('span');
-    label.textContent = 'Details';
+    label.textContent = 'Detail';
     more.append(label);
     more.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>');
-    more.addEventListener('click', () => openDetail(card));
+    more.addEventListener('click', () => openDetail(card, more));
     links.prepend(more);
   });
 
@@ -105,9 +106,9 @@
   fromHash();
 })();
 
-/* Tahap 3: animasi tab, kartu, dan Details */
+/* Animasi indikator tab dan masuk kartu proyek */
 (() => {
-  const rm = ({ matches: false });
+  const rm = matchMedia('(prefers-reduced-motion: reduce)');
   const tabsEl = document.querySelector('#proyek .tabs');
   const track = document.getElementById('proj-track');
   if (!tabsEl || !track) return;
@@ -177,7 +178,7 @@
   const note = document.getElementById('roles-note');
   const cell = document.querySelector('.res tr td');
   if (!roles || !q || !note || !cell || typeof Q === 'undefined') return;
-  const rm = ({ matches: false });
+  const rm = matchMedia('(prefers-reduced-motion: reduce)');
   const btns = [...roles.querySelectorAll('button')];
   const base = cell.textContent;
   const terms = { web: 'Web development', db: 'desain database', ux: 'UI/UX' };

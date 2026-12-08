@@ -1,6 +1,4 @@
-/* Efek visual: warna kontur mengikuti scroll + riak klik */
-
-/* Kontur berubah warna mengikuti scroll (biru tua, biru muda, putih) + riak klik */
+/* Warna kontur topografi dan riak klik */
 (() => {
   const stops = [[74, 120, 224], [74, 120, 224], [74, 120, 224]], root = document.documentElement;
   let tick = false;
@@ -12,7 +10,7 @@
   };
   addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(paint) } }, { passive: true });
   addEventListener('resize', paint); paint();
-  const rm = ({ matches: false });
+  const rm = matchMedia('(prefers-reduced-motion: reduce)');
   const SEL = '.btn, .hbtn, .cp, .ct-send, .pg-btn, .qg-chips button, .pg-tabs button, .chips button, .tabs button, .car-btn, .roles button, .proj-links .more';
   document.addEventListener('pointerdown', e => {
     if (rm.matches || e.button) return;

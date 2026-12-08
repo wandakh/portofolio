@@ -13,7 +13,7 @@
 }
 
 html {
-  scroll-padding-top: calc(24px + env(safe-area-inset-top, 0px));
+  scroll-padding-top: calc(92px + env(safe-area-inset-top, 0px));
   scroll-behavior: smooth;
   overflow-x: clip
 }
@@ -1991,7 +1991,7 @@ body[data-m=mix] #proyek .proj::before {
   }
 }
 
-@media not all {
+@media (prefers-reduced-motion: reduce) {
 
   h1 span,
   .q,
@@ -2276,7 +2276,7 @@ body[data-m] #proyek .proj-track .proj-links .btn:hover {
   }
 }
 
-@media not all {
+@media (prefers-reduced-motion: reduce) {
 
   #proyek .car-btn,
   body[data-m] #proyek .proj-track .proj-links .more svg {
@@ -2391,7 +2391,7 @@ body[data-m] #proyek .proj-track .proj-links .btn:hover {
   }
 }
 
-@media not all {
+@media (prefers-reduced-motion: reduce) {
   #proyek [role=tabpanel].tab-in {
     animation: none
   }
@@ -2422,7 +2422,7 @@ body[data-m] #proyek .proj-track .fx-in { overflow: hidden; min-height: 0; visib
 body[data-m] #proyek .proj-track .proj.open .fx-in { visibility: visible; transition-delay: 0s }
 .carousel-on body[data-m] #proyek .proj-track .proj:not(.open) .fx-in ul { display: block }
 #proyek .car-btn:active { transform: scale(.92) }
-@media not all {
+@media (prefers-reduced-motion: reduce) {
   #proyek .tab-ind, #proyek .tabs button svg, #proyek .chips button, body[data-m] #proyek .proj-track .proj, body[data-m] #proyek .proj-track .shot img, body[data-m] #proyek .proj-track .fx, body[data-m] #proyek .proj-track .fx-in { transition: none !important }
   #proyek [role=tabpanel].tab-in, body[data-m] #proyek .proj-track .proj.card-in { animation: none !important }
   body[data-m] #proyek .proj-track .proj:hover { transform: none }
@@ -2443,7 +2443,7 @@ body[data-m] #proyek .proj-track .proj.open .fx-in { visibility: visible; transi
 .roles-go:focus-visible { outline: 3px solid var(--pk); outline-offset: 3px }
 .res mark.rh { background: none; color: var(--pk); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px }
 @media(max-width:820px) { .roles button { padding: 7px 13px; font-size: 14px } }
-@media not all { .roles button { transition: none } }
+@media (prefers-reduced-motion: reduce) { .roles button { transition: none } }
 
 /* ===== B: navigasi pill melayang ===== */
 .pnav { --pn-bg: rgba(20, 14, 52, .82); --pn-bd: rgba(139, 108, 255, .35); --pn-tx: #F3EEFF; --pn-ac: #FF6FB5; --pn-ac-tx: #0E0A24; position: fixed; z-index: 50; top: calc(12px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%); display: flex; gap: 2px; padding: 5px; max-width: calc(100vw - 24px); border-radius: 99px; background: var(--pn-bg); border: 1px solid var(--pn-bd); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 12px 30px -14px rgba(0, 0, 0, .55); transition: background-color .4s, border-color .4s }
@@ -2464,7 +2464,7 @@ body[data-m] #intro { padding-top: 88px }
   .pnav-ind::after { right: 7px; font-size: 12px }
   body[data-m] #intro { padding-top: 84px }
 }
-@media not all {
+@media (prefers-reduced-motion: reduce) {
   .pnav, .pnav a, .pnav-ind { transition: none }
   .pnav-ind::after { animation: none }
 }
@@ -2546,7 +2546,7 @@ body[data-m] #tentang .about { grid-template-columns: minmax(0, 760px) }
 .xp-js .xp-item.is-active .xp-more-in { visibility: visible; transition-delay: 0s }
 @media(max-width:900px) { .xp-grid { grid-template-columns: 1fr; gap: 44px } .xp-role { font-size: 20px } }
 @media(max-width:520px) { .xp-top { flex-wrap: wrap } .xp-org { flex: 1 1 100% } }
-@media not all { .xp-n, .xp-body, .xp-btn::after, .xp-js .xp-more, .xp-js .xp-more-in { transition: none } }
+@media (prefers-reduced-motion: reduce) { .xp-n, .xp-body, .xp-btn::after, .xp-js .xp-more, .xp-js .xp-more-in { transition: none } }
 
 /* ===== Kontak dua kartu ===== */
 .ct-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(20px, 3vw, 32px); align-items: start }
@@ -2648,7 +2648,7 @@ body[data-m] #tentang .about { display: grid; grid-template-columns: minmax(0, 1
 .scue.gone { opacity: 0 }
 @keyframes scwheel { 0% { opacity: 0; transform: translateY(0) } 30% { opacity: 1 } 100% { opacity: 0; transform: translateY(14px) } }
 @supports (animation-timeline: scroll()) {
-  @media all {
+  @media (prefers-reduced-motion: no-preference) {
     .hero-copy { animation: heroOut linear both; animation-timeline: scroll(root); animation-range: 0 55vh }
     @keyframes heroOut { to { opacity: 0; scale: .92 } }
   }
@@ -2666,7 +2666,7 @@ body[data-m] #tentang .about { display: grid; grid-template-columns: minmax(0, 1
 .ct-link:hover .ct-ico { transform: scale(1.1) rotate(-5deg) }
 .ct-link:active .ct-ico { transform: scale(.9) }
 .ct-card .cp:active, .ct-send:active, .hbtn:active { transform: scale(.95) }
-@media not all {
+@media (prefers-reduced-motion: reduce) {
   .scue i, .pnav a.pop { animation: none }
   .ct-ico { transition: none }
   .ct-link:hover .ct-ico { transform: none }
@@ -2687,7 +2687,7 @@ body[data-m] #tentang .about { display: grid; grid-template-columns: minmax(0, 1
 #tentang .ab-text .ab-status { display: inline-flex; align-items: center; gap: 10px; margin-top: 20px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); font-size: 14px; line-height: 1.4; max-width: none }
 .ab-status span { flex: 0 0 8px; width: 8px; height: 8px; border-radius: 50%; background: #4ADE80; box-shadow: 0 0 0 0 rgba(74, 222, 128, .6); animation: abpulse 2s ease-out infinite }
 @keyframes abpulse { to { box-shadow: 0 0 0 9px rgba(74, 222, 128, 0) } }
-@media not all { .ab-status span { animation: none } .xp-body, .xp-h { transition: none } }
+@media (prefers-reduced-motion: reduce) { .ab-status span { animation: none } .xp-body, .xp-h { transition: none } }
 /* ===== Hover mengikuti mouse: kartu + angka satu kesatuan ===== */
 .xp-item { isolation: isolate }
 .xp-item::before { content: ""; position: absolute; z-index: -1; inset: -12px -14px 18px -14px; border-radius: 14px; background: transparent; box-shadow: inset 0 0 0 1px transparent; transition: background .25s, box-shadow .25s; pointer-events: none }
@@ -2698,7 +2698,7 @@ body[data-m] #tentang .about { display: grid; grid-template-columns: minmax(0, 1
 #tentang .xp-item:hover .xp-n, #tentang .xp-item:focus-within .xp-n { background: #fff; border-color: #fff; color: #0E0A24; transform: scale(1.08) }
 #tentang .xp-item.is-current .xp-n:not(:hover) { background: var(--panel); border-color: var(--line); color: var(--soft) }
 #tentang .xp-item:hover.is-current .xp-n { background: #fff; border-color: #fff; color: #0E0A24 }
-@media not all { .xp-item::before, #tentang .xp-n { transition: none } #tentang .xp-item:hover .xp-n { transform: none } }
+@media (prefers-reduced-motion: reduce) { .xp-item::before, #tentang .xp-n { transition: none } #tentang .xp-item:hover .xp-n { transform: none } }
 /* ===== Playground: Query, ERD, User Flow ===== */
 body[data-m=mix] #playground { position: relative; isolation: isolate; padding: 88px 0 96px; color: var(--tx); font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 16px }
 body[data-m=mix] #playground::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(50% - 50vw); width: 100vw; z-index: -1; background: radial-gradient(760px 380px at 8% 0, rgba(139, 108, 255, .24), transparent 70%), radial-gradient(600px 320px at 100% 100%, rgba(255, 111, 181, .12), transparent 70%), #0E0A24 }
@@ -2787,7 +2787,7 @@ body[data-m=mix] #playground h2 { font-family: "JetBrains Mono", monospace; font
   .fl-arr.done::before { transform: scaleY(1) }
   .fl-arr::after { right: auto; left: -5px; top: auto; bottom: -2px; transform: rotate(135deg) }
 }
-@media not all { .pg-tabs button, .qg-chips button, .fl-card, .fl-arr::before, .fl-arr::after, .fl-cur { transition: none } .fl-s.on .fl-card { transform: none } }
+@media (prefers-reduced-motion: reduce) { .pg-tabs button, .qg-chips button, .fl-card, .fl-arr::before, .fl-arr::after, .fl-cur { transition: none } .fl-s.on .fl-card { transform: none } }
 /* ===== Tema tunggal netral: satu kanvas gelap dengan kontur topografi ===== */
 :root { --bg: #050814; --panel: #0B1020; --line: rgba(255, 255, 255, .14); --tx: #E9EBF3; --soft: #8E94A8; --vi: #A9B2CA; --pk: #EEF1F8; --pkd: #EEF1F8; --on-ac: #070A16; --hero-bg: radial-gradient(60% 55% at 50% 38%, rgba(255, 255, 255, .06), transparent 72%) }
 body, body[data-m=mix] { background: #050814 }
@@ -2885,7 +2885,7 @@ body[data-m=mix] :is(#proyek, #pengalaman, #sertifikat, #kontak) :is(.btn, .cp),
 #tentang .ab-photo::before { background: radial-gradient(closest-side, rgba(90, 162, 255, .3), transparent 78%) }
 .tl-beam-fill { background: linear-gradient(180deg, #2B5BE8, #8CBBFF, #fff) }
 .pnav, .pnav.theme-light, .pnav.theme-db { --pn-bd: rgba(111, 168, 255, .25); --pn-ac: #8CBBFF }
-@media not all { .rpl { display: none } .cp.pop { animation: none } :is(body[data-m=mix] :is(#proyek, #pengalaman, #sertifikat, #kontak) :is(.btn, .cp), .hbtn, .ct-send, .ct-card .cp, .pg-btn, .qg-chips button, .pg-tabs button,
+@media (prefers-reduced-motion: reduce) { .rpl { display: none } .cp.pop { animation: none } :is(body[data-m=mix] :is(#proyek, #pengalaman, #sertifikat, #kontak) :is(.btn, .cp), .hbtn, .ct-send, .ct-card .cp, .pg-btn, .qg-chips button, .pg-tabs button,
 #proyek .chips button, #proyek .tabs button, .roles button, body[data-m] #proyek .proj-track .proj-links .more, body[data-m] #proyek .proj-track .proj-links .btn):hover { translate: none } }
 body[data-m=mix] :is(#tentang, #proyek, #keahlian, #playground, #kontak) h2 { padding-bottom: .14em }
 
@@ -3118,3 +3118,42 @@ body[data-m] #proyek .proj-track .proj-links :is(.more, .btn) { flex: 1 1 0 !imp
 body[data-m] #proyek .proj-track .shot { box-sizing: border-box; flex: none; width: 100%; aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; padding: 14px }
 body[data-m] #proyek .proj-track .shot img { width: 100%; height: 100%; object-fit: contain }
 body[data-m] #proyek .proj-track .proj h3 { font: 700 26px/1.15 "Space Grotesk", Inter, sans-serif; letter-spacing: -.02em; margin: 0 0 6px; transform: none !important }
+
+/* Interaksi dasar, offset navigasi melayang, kontras teks gelap, dan tata letak hero */
+a[href], button:not(:disabled), summary, select, label[for], [role="button"], [role="tab"] { cursor: pointer }
+button:disabled, [aria-disabled="true"] { cursor: not-allowed }
+
+section, footer { scroll-margin-top: calc(92px + env(safe-area-inset-top, 0px)) }
+body[data-m=mix] :is(#intro, #tentang, #playground, #kontak) { --soft: #A3ACC2 }
+
+.hero { min-height: min(100svh, 880px); padding: clamp(104px, 13vh, 136px) 0 clamp(64px, 9vh, 88px) }
+.hero .q { display: block; margin: 0 0 18px; color: var(--soft) }
+.hero .q i { color: #60A5FA }
+.hero .q b { color: #E9EBF3; font-weight: 700 }
+.hero h1 { font-size: clamp(42px, 7.6vw, 102px); text-transform: none; letter-spacing: -.04em; line-height: 1.02 }
+.hero-lead { max-width: 56ch; margin: 22px 0 0; font-size: clamp(16px, 1.55vw, 20px); line-height: 1.65; color: #C9D0E4 }
+.hero-status { display: inline-flex; align-items: center; gap: 10px; margin: 22px 0 0; padding: 8px 16px; border: 1px solid rgba(255, 255, 255, .18); border-radius: 999px; background: rgba(11, 16, 32, .85); color: #E9EBF3; font-size: 14px; line-height: 1.4 }
+.hero-status span { flex: 0 0 8px; width: 8px; height: 8px; border-radius: 50%; background: #4ADE80; box-shadow: 0 0 0 0 rgba(74, 222, 128, .6); animation: abpulse 2s ease-out infinite }
+.hero .cta-row { justify-content: center; margin-top: 26px; gap: 14px }
+
+.hbtn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 26px; white-space: nowrap; line-height: 1.2 }
+#tentang .ab-cta { flex-wrap: nowrap; gap: 12px }
+#tentang .ab-text .ab-status { border-radius: 14px; padding: 10px 14px; text-align: left }
+#tentang .ab-text .ab-status span { margin-top: 2px; align-self: flex-start }
+
+.pg-panel .pg-btn.ghost { position: relative; overflow: hidden; background: transparent !important; color: #0F1536 !important; border: 1px solid rgba(15, 21, 54, .25); box-shadow: none }
+.pg-panel .pg-btn.ghost:hover { background: rgba(37, 99, 235, .08) !important; border-color: #2563EB }
+
+@media (max-width: 820px) {
+  .hero { min-height: auto; padding: 96px 0 64px }
+  .hero h1 { font-size: clamp(36px, 11vw, 56px) }
+  .hero-status { border-radius: 14px; text-align: left }
+  .hero-status span { margin-top: 4px; align-self: flex-start }
+  .hero .cta-row, #tentang .ab-cta { flex-wrap: wrap; justify-content: center }
+  #tentang .ab-text .ab-status { justify-content: center; text-align: left }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-status span { animation: none }
+  .hero-copy { animation: none !important }
+}
