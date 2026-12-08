@@ -200,23 +200,28 @@ const cp = document.querySelector('.cp'); cp.addEventListener('click', async () 
 })();
 
 const d = document.getElementById('dlg'), b = document.getElementById('big');
-let certOpener = null;
-document.querySelectorAll('.certs button').forEach(x => x.addEventListener('click', () => {
-  certOpener = x;
-  const i = x.querySelector('img');
-  b.src = x.dataset.full || i.src;
-  b.alt = i.alt;
+let lbOpener = null;
+window.openImageLightbox = (src, alt, opener) => {
+  if (!d || !b) return;
+  lbOpener = opener || document.activeElement;
+  b.src = src;
+  b.alt = alt || '';
+  d.setAttribute('aria-label', alt ? 'Pratinjau ' + alt : 'Pratinjau gambar');
   d.showModal();
+};
+document.querySelectorAll('.certs button').forEach(x => x.addEventListener('click', () => {
+  const i = x.querySelector('img');
+  window.openImageLightbox(x.dataset.full || i.src, i.alt, x);
 }));
 d.addEventListener('click', e => { if (e.target === d || e.target.classList.contains('x')) d.close(); });
-d.addEventListener('close', () => { if (certOpener) { certOpener.focus(); certOpener = null; } });
+d.addEventListener('close', () => { if (lbOpener && typeof lbOpener.focus === 'function') { lbOpener.focus(); lbOpener = null; } });
 
 (() => {
   const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!rm && 'IntersectionObserver' in window) {
     document.documentElement.classList.add('js');
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { threshold: .12 });
-    document.querySelectorAll('section h2,footer h2,.proj,.tl>li,dl div,.certs button,.cert-t,.cg,.qp,.art,.about>*,.xp-h,.xp-item,.ab-facts,.ct-card').forEach(el => {
+    document.querySelectorAll('section h2,footer h2,.proj,.tl>li,#keahlian dl div,.certs button,.cert-t,.cg,.qp,.art,.about>*,.xp-h,.xp-item,.ab-facts,.ct-card').forEach(el => {
       if (el.matches('.xp-item,.about>*,.ct-card')) el.style.setProperty('--d', ([...el.parentElement.children].indexOf(el) * .1) + 's');
       el.classList.add('rv'); io.observe(el)
     });

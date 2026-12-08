@@ -13,7 +13,8 @@
     if (all && all.getAttribute('aria-pressed') !== 'true') all.click();
     const card = [...track.querySelectorAll('.proj')].find(c => c.querySelector('h3').textContent.trim() === name);
     if (!card) return;
-    document.getElementById('proyek').scrollIntoView({ behavior: rm.matches ? 'auto' : 'smooth' });
+    if (typeof smoothTo === 'function') smoothTo('#proyek');
+    else document.getElementById('proyek').scrollIntoView({ behavior: rm.matches ? 'auto' : 'smooth' });
     setTimeout(() => {
       const left = track.scrollLeft + card.getBoundingClientRect().left - track.getBoundingClientRect().left - 4;
       track.scrollTo({ left, behavior: rm.matches ? 'auto' : 'smooth' });

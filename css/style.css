@@ -3137,9 +3137,10 @@ body[data-m=mix] :is(#intro, #tentang, #playground, #kontak) { --soft: #A3ACC2 }
 .hero .cta-row { justify-content: center; margin-top: 26px; gap: 14px }
 
 .hbtn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 26px; white-space: nowrap; line-height: 1.2 }
-#tentang .ab-cta { flex-wrap: nowrap; gap: 12px }
-#tentang .ab-text .ab-status { border-radius: 14px; padding: 10px 14px; text-align: left }
-#tentang .ab-text .ab-status span { margin-top: 2px; align-self: flex-start }
+.ab-highlights { list-style: none; margin: 22px 0 0; padding: 18px 0 0; border-top: 1px solid rgba(255, 255, 255, .14); display: grid; gap: 12px }
+.ab-highlights li { display: grid; gap: 2px; text-align: left }
+.ab-highlights b { font: 700 15px/1.3 "Space Grotesk", Inter, sans-serif; color: #E9EBF3 }
+.ab-highlights span { font-size: 14px; line-height: 1.45; color: #A3ACC2 }
 
 .pg-panel .pg-btn.ghost { position: relative; overflow: hidden; background: transparent !important; color: #0F1536 !important; border: 1px solid rgba(15, 21, 54, .25); box-shadow: none }
 .pg-panel .pg-btn.ghost:hover { background: rgba(37, 99, 235, .08) !important; border-color: #2563EB }
@@ -3149,11 +3150,59 @@ body[data-m=mix] :is(#intro, #tentang, #playground, #kontak) { --soft: #A3ACC2 }
   .hero h1 { font-size: clamp(36px, 11vw, 56px) }
   .hero-status { border-radius: 14px; text-align: left }
   .hero-status span { margin-top: 4px; align-self: flex-start }
-  .hero .cta-row, #tentang .ab-cta { flex-wrap: wrap; justify-content: center }
-  #tentang .ab-text .ab-status { justify-content: center; text-align: left }
+  .hero .cta-row { flex-wrap: wrap; justify-content: center }
+  .ab-highlights li { text-align: center }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .hero-status span { animation: none }
   .hero-copy { animation: none !important }
+}
+
+/* Label konteks kartu proyek, studi kasus terstruktur di dialog, dan tombol zoom gambar */
+body[data-m] #proyek .proj-track .proj-ctx { margin: 0 0 6px; font: 600 12px/1.3 "JetBrains Mono", ui-monospace, monospace; color: #2563EB; letter-spacing: .01em }
+.cs-data[hidden] { display: none }
+
+.proj-dialog { width: min(760px, calc(100vw - 32px)); background: #FFFFFF; color: #0F1536; border: 1px solid rgba(15, 21, 54, .14); box-shadow: 0 36px 80px -20px rgba(5, 8, 20, .55) }
+.proj-dialog .pd-x { background: #0F1536; color: #FFFFFF; border-color: rgba(15, 21, 54, .2) }
+.proj-dialog .pd-x:hover { background: #2563EB }
+.proj-dialog .pd-body h3 { color: #0F1536 }
+.proj-dialog .pd-body > p, .proj-dialog .pd-body > ul { color: #374166 }
+.proj-dialog .pd-body .meta { color: #374166 }
+.proj-dialog .pd-body .meta b { color: #0F1536 }
+.proj-dialog .pd-body .tg { background: #F4F6FC; border-color: rgba(15, 21, 54, .16); color: #0F1536 }
+
+.pd-zoom { all: unset; box-sizing: border-box; position: relative; display: block; width: 100%; border-radius: 16px; overflow: hidden; cursor: zoom-in }
+.pd-zoom .shot { margin: 0; border-radius: 16px; background: #E8ECF8; aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; padding: 14px }
+.pd-zoom .shot img { width: 100%; height: 100%; object-fit: contain; transition: transform .3s cubic-bezier(.2, .7, .2, 1) }
+.pd-zoom:hover .shot img { transform: scale(1.03) }
+.pd-zoom:focus-visible { outline: 3px solid #2563EB; outline-offset: 3px }
+.pd-zoom-hint { position: absolute; right: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: rgba(15, 21, 54, .9); border: 1px solid rgba(255, 255, 255, .18); color: #FFFFFF; font: 600 12px/1 "JetBrains Mono", ui-monospace, monospace; pointer-events: none }
+.pd-zoom-hint svg { width: 14px; height: 14px; flex: none }
+
+body[data-m] #proyek .proj-dialog .pd-body .sub { font-size: 17px; font-weight: 600; color: #1D4ED8 }
+.pd-body .cs-data { display: flex; flex-direction: column; gap: 14px; padding: 4px 8px 0 }
+body[data-m] .proj-dialog .cs-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 14px 16px; border: 1px solid rgba(15, 21, 54, .12); border-radius: 16px; background: #F4F6FC }
+body[data-m] .proj-dialog .cs-facts > div { display: block; min-width: 0; padding: 0; border: 0; background: transparent }
+body[data-m] .proj-dialog .cs-facts dt { display: block; margin: 0 0 4px; padding: 0; border: 0; font: 700 11px/1.2 "JetBrains Mono", ui-monospace, monospace; text-transform: uppercase; letter-spacing: .04em; color: #1D4ED8 }
+body[data-m] .proj-dialog .cs-facts dd { display: block; margin: 0; padding: 0; font-size: 14px; line-height: 1.45; color: #0F1536 }
+
+.cs-block { padding: 16px 18px; border: 1px solid rgba(15, 21, 54, .12); border-radius: 16px; background: #F4F6FC }
+.cs-block h4 { margin: 0 0 8px; font: 700 14px/1.3 "JetBrains Mono", ui-monospace, monospace; color: #1D4ED8 }
+.cs-block p { margin: 0; font-size: 15px; line-height: 1.65; color: #374166 }
+.cs-block p b { color: #0F1536 }
+.cs-block code { padding: 1px 6px; border-radius: 6px; background: #E3E8F8; color: #0F1536; font: 600 13px/1.4 "JetBrains Mono", ui-monospace, monospace }
+.cs-steps { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 15px; line-height: 1.6; color: #374166 }
+.pd-body .cs-block .cs-feats { margin: 0; padding: 0 0 0 20px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 20px; font-size: 15px; line-height: 1.55; color: #374166 }
+.cs-outcome { border-color: rgba(37, 99, 235, .32); background: #EEF3FF }
+
+@media (max-width: 640px) {
+  body[data-m] .proj-dialog .cs-facts { grid-template-columns: 1fr; gap: 12px }
+  .pd-body .cs-block .cs-feats { grid-template-columns: 1fr }
+  .pd-body .cs-data { padding: 4px 2px 0 }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pd-zoom .shot img { transition: none }
+  .pd-zoom:hover .shot img { transform: none }
 }

@@ -20,8 +20,51 @@
     const main = card.querySelector(':scope > div:first-child');
     const pick = sel => { const n = card.querySelector(sel); return n ? n.cloneNode(true) : null; };
     const title = pick('h3'); if (title) title.id = 'pd-title';
-    const desc = main && [...main.children].find(n => n.tagName === 'P' && !n.className);
-    const parts = [pick('.shot'), title, pick('.sub'), desc && desc.cloneNode(true), pick('ul'), pick('.meta'), pick('.tgs')];
+    const titleText = title ? title.textContent.trim() : 'proyek';
+    const shotClone = pick('.shot');
+    let shotWrap = shotClone;
+    const shotImg = shotClone && shotClone.querySelector('img');
+    if (shotImg) {
+      const zoomBtn = document.createElement('button');
+      zoomBtn.type = 'button';
+      zoomBtn.className = 'pd-zoom';
+      zoomBtn.setAttribute('aria-label', 'Perbesar gambar ' + titleText);
+      zoomBtn.append(shotClone);
+      const hint = document.createElement('span');
+      hint.className = 'pd-zoom-hint';
+      hint.setAttribute('aria-hidden', 'true');
+      hint.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/></svg>Perbesar gambar';
+      zoomBtn.append(hint);
+      zoomBtn.addEventListener('click', () => {
+        if (typeof window.openImageLightbox === 'function') {
+          window.openImageLightbox(shotImg.currentSrc || shotImg.src, shotImg.alt, zoomBtn);
+        }
+      });
+      shotWrap = zoomBtn;
+    }
+
+    const parts = [shotWrap, title, pick('.sub')];
+    const csData = pick('.cs-data');
+    if (csData) {
+      csData.hidden = false;
+      const ul = pick('ul');
+      if (ul) {
+        const featBlock = document.createElement('div');
+        featBlock.className = 'cs-block';
+        const fh = document.createElement('h4');
+        fh.textContent = 'Cakupan dan Fitur Utama';
+        ul.classList.add('cs-feats');
+        featBlock.append(fh, ul);
+        const outcome = csData.querySelector('.cs-outcome');
+        if (outcome) outcome.before(featBlock); else csData.append(featBlock);
+      }
+      parts.push(csData);
+    } else {
+      const desc = main && [...main.children].find(n => n.tagName === 'P' && !n.className);
+      parts.push(desc && desc.cloneNode(true), pick('ul'), pick('.meta'));
+    }
+
+    parts.push(pick('.tgs'));
     const links = document.createElement('div');
     links.className = 'proj-links';
     card.querySelectorAll('.proj-links a').forEach(x => links.append(x.cloneNode(true)));
@@ -42,7 +85,7 @@
     more.className = 'more';
     more.setAttribute('aria-haspopup', 'dialog');
     const label = document.createElement('span');
-    label.textContent = 'Detail';
+    label.textContent = 'Studi Kasus';
     more.append(label);
     more.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>');
     more.addEventListener('click', () => openDetail(card, more));
