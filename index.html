@@ -313,10 +313,19 @@
                   <div class="cs-block">
                     <h4>Pendekatan dan Keputusan Kunci</h4>
                     <ol class="cs-steps">
-                      <li>Menyusun ERD dan menerapkan normalisasi tabel untuk menghilangkan redundansi serta menjaga kejelasan relasi antar entitas.</li>
-                      <li>Menerapkan aturan bisnis langsung di level database menggunakan stored procedure dan trigger agar validasi serta pembaruan data berjalan otomatis.</li>
+                      <li>Menyusun ERD dengan 12 entitas terhubung (User Biasa, User Alergi, Ahli Gizi, Target Gizi, Menu, Resep Menu, Stok Bahan, Pemesanan, Jadwal Pengiriman, Kurir, Detail Pengiriman, dan Admin) beserta normalisasi tabel untuk menghilangkan redundansi.</li>
+                      <li>Menerapkan aturan bisnis langsung di level database menggunakan stored procedure dan trigger agar validasi stok bahan, resep menu, dan status pengiriman berjalan otomatis.</li>
                       <li>Menggunakan transaction management agar rangkaian perubahan data tetap konsisten dan bisa dibatalkan utuh saat terjadi kegagalan.</li>
                     </ol>
+                  </div>
+                  <div class="cs-block">
+                    <h4>Diagram ERD</h4>
+                    <div class="cs-gallery">
+                      <button type="button" class="cs-shot-btn" aria-label="Perbesar Diagram ERD Catering Database">
+                        <img loading="lazy" width="890" height="1024" src="assets/catering-erd.webp" alt="Diagram ERD Catering Database dengan 12 entitas dan relasi 1 ke N">
+                        <span class="cs-shot-cap"><span>ERD 12 entitas: gizi, menu, stok bahan, hingga pengiriman</span><span class="cs-shot-zoom">Perbesar</span></span>
+                      </button>
+                    </div>
                   </div>
                   <div class="cs-block cs-outcome">
                     <h4>Hasil dan Perkembangan</h4>
@@ -366,6 +375,15 @@
                       <li>Memecah target besar menjadi langkah terukur melalui Milestone Planner serta membantu refleksi mingguan lewat Weekly Review dan Productivity Heatmap.</li>
                       <li>Menyusun desain antarmuka dan prototype interaktif di Figma agar alur penggunaan dapat diuji langsung dari halaman awal hingga pemantauan progres.</li>
                     </ol>
+                  </div>
+                  <div class="cs-block">
+                    <h4>Cuplikan Layar Utama</h4>
+                    <div class="cs-gallery">
+                      <button type="button" class="cs-shot-btn" aria-label="Perbesar layar Review dan Statistik Nugasin">
+                        <img loading="lazy" width="1024" height="728" src="assets/nugasin-review.webp" alt="Layar Review dan Statistik Nugasin menampilkan Pola Produktivitas, Ketepatan Estimasi, Burnout Analysis, dan Focus Behaviour">
+                        <span class="cs-shot-cap"><span>Review &amp; Statistik: Pola Produktivitas, Ketepatan Estimasi, dan Burnout Analysis</span><span class="cs-shot-zoom">Perbesar</span></span>
+                      </button>
+                    </div>
                   </div>
                   <div class="cs-block cs-outcome">
                     <h4>Hasil dan Perkembangan</h4>

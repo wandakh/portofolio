@@ -58,6 +58,15 @@
         const outcome = csData.querySelector('.cs-outcome');
         if (outcome) outcome.before(featBlock); else csData.append(featBlock);
       }
+      csData.querySelectorAll('.cs-shot-btn').forEach(btn => {
+        const img = btn.querySelector('img');
+        if (!img) return;
+        btn.addEventListener('click', () => {
+          if (typeof window.openImageLightbox === 'function') {
+            window.openImageLightbox(img.currentSrc || img.src, img.alt, btn);
+          }
+        });
+      });
       parts.push(csData);
     } else {
       const desc = main && [...main.children].find(n => n.tagName === 'P' && !n.className);
