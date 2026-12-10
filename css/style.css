@@ -3147,11 +3147,13 @@ body[data-m=mix] :is(#intro, #tentang, #playground, #kontak) { --soft: #A3ACC2 }
 .pg-panel .pg-btn.ghost:hover { background: rgba(37, 99, 235, .08) !important; border-color: #2563EB }
 
 @media (max-width: 820px) {
-  .hero { min-height: auto; padding: 96px 0 64px }
+  .hero { min-height: auto; padding: 96px 0 48px }
   .hero h1 { font-size: clamp(36px, 11vw, 56px) }
   .hero-status { border-radius: 14px; text-align: left }
   .hero-status span { margin-top: 4px; align-self: flex-start }
-  .hero .cta-row { flex-wrap: wrap; justify-content: center }
+  .hero .cta-row { display: flex; flex-wrap: wrap; justify-content: center; width: 100%; max-width: 380px; gap: 12px }
+  .hero .cta-row .hbtn { flex: 1 1 140px; grid-column: auto }
+  .scue { display: none }
   .ab-highlights li { text-align: center }
 }
 
@@ -3206,6 +3208,8 @@ body[data-m] .proj-dialog .cs-facts dd { display: block; margin: 0; padding: 0; 
 .cs-outcome { border-color: rgba(37, 99, 235, .32); background: #EEF3FF }
 
 @media (max-width: 640px) {
+  .proj-dialog { width: 100%; max-width: 100%; margin: auto 0 0; border-radius: 24px 24px 0 0; border-left: 0; border-right: 0; border-bottom: 0; max-height: 90vh }
+  .pd-body .proj-links .btn { flex: 1 1 100%; justify-content: center }
   body[data-m] .proj-dialog .cs-facts { grid-template-columns: 1fr; gap: 12px }
   .pd-body .cs-block .cs-feats { grid-template-columns: 1fr }
   .pd-body .cs-data { padding: 4px 2px 0 }
