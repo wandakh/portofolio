@@ -233,7 +233,72 @@
             aria-label="Daftar proyek, geser ke samping">
             <article class="proj">
               <div>
-                <div class="proj-progress"><span>PROYEK 01 / 03</span><span class="proj-progress-bar"><span
+                <div class="proj-progress"><span>PROYEK 01 / 04</span><span class="proj-progress-bar"><span
+                      class="proj-progress-fill"></span></span><span class="proj-progress-pct">0%</span></div>
+                <p class="proj-ctx">Tech Lead &amp; Full Stack · Live di Railway</p>
+                <h3>Pigura Matahari</h3>
+                <p class="sub">Sistem informasi operasional &amp; portal pelanggan bengkel bingkai</p>
+                <p>Aplikasi web 3 peran (Pemilik, Karyawan, Pelanggan) berbasis Laravel 13 dan Tailwind CSS v4 untuk
+                  mengelola pesanan bingkai standar &amp; custom, verifikasi pembayaran DP/QRIS, stok &amp; PO distributor,
+                  laporan keuangan, hingga REST API Sanctum.</p>
+                <ul>
+                  <li>Portal 3 peran (RBAC)</li>
+                  <li>Katalog &amp; promo otomatis</li>
+                  <li>Order 4R–12R &amp; ukuran custom</li>
+                  <li>Verifikasi bukti DP / QRIS</li>
+                  <li>Stok, PO &amp; asisten restok WA</li>
+                  <li>REST API Sanctum &amp; 171 tes</li>
+                </ul>
+                <p class="meta"><b>Peran:</b> Tech Lead &amp; Full Stack Developer (Auth, CRM, UI &amp; API)</p>
+                <p class="tgs" aria-label="Teknologi"><span class="tg">Laravel</span><span class="tg">PHP</span><span
+                    class="tg">Tailwind CSS</span><span class="tg">MySQL</span><span class="tg">REST API</span><span
+                    class="tg">Vite</span></p>
+                <div class="cs-data" hidden>
+                  <dl class="cs-facts">
+                    <div><dt>Konteks</dt><dd>Proyek sistem informasi operasional bengkel bingkai · Live di Railway</dd></div>
+                    <div><dt>Pengguna</dt><dd>Pemilik toko, staf operasional, dan pelanggan Pigura Matahari Purwokerto</dd></div>
+                    <div><dt>Peran</dt><dd>Tech Lead &amp; Full Stack Developer (modul Auth, CRM, UI &amp; REST API)</dd></div>
+                  </dl>
+                  <div class="cs-block">
+                    <h4>Latar Belakang dan Masalah</h4>
+                    <p>Operasional bengkel dan galeri bingkai mencakup pesanan walk-in maupun daring (ukuran standar 4R–12R hingga custom), verifikasi pembayaran DP/QRIS, pemantauan stok bahan baku, pembelian ke distributor, hingga perawatan mesin. Pencatatan terpisah membuat status pesanan, sisa tagihan, dan arus kas sulit dipantau secara real-time.</p>
+                  </div>
+                  <div class="cs-block">
+                    <h4>Pendekatan dan Keputusan Kunci</h4>
+                    <ol class="cs-steps">
+                      <li>Merancang arsitektur database SQL-first MySQL dengan 20 tabel InnoDB, 7 view laporan/stok, 7 trigger, dan 4 stored procedure untuk menjaga konsistensi tagihan, stok, dan transaksi.</li>
+                      <li>Memimpin pengembangan modul Auth &amp; RBAC 3 peran, katalog bingkai, promosi diskon otomatis, serta membangun fondasi UI modern berbasis Tailwind CSS v4 (tema Navy &amp; Sun Gold) dengan komponen Blade yang konsisten dan responsif.</li>
+                      <li>Menambahkan REST API berbasis Laravel Sanctum lengkap dengan koleksi Postman, hardening header keamanan HTTP, serta 171 automated feature tests (PHPUnit) sebelum deploy live ke Railway.</li>
+                    </ol>
+                  </div>
+                  <div class="cs-block">
+                    <h4>Cuplikan Layar Utama</h4>
+                    <div class="cs-gallery">
+                      <button type="button" class="cs-shot-btn" aria-label="Perbesar layar Portal Karyawan Pigura Matahari">
+                        <img loading="lazy" width="1010" height="486" src="assets/pigura-karyawan.webp" alt="Dashboard Portal Karyawan Pigura Matahari menampilkan antrean pesanan, verifikasi pembayaran, dan stok menipis">
+                        <span class="cs-shot-cap"><span>Portal Karyawan: Meja Kerja Harian, antrean pesanan, dan pengingat stok menipis</span><span class="cs-shot-zoom">Perbesar</span></span>
+                      </button>
+                      <button type="button" class="cs-shot-btn" aria-label="Perbesar layar Portal Pelanggan Pigura Matahari">
+                        <img loading="lazy" width="1010" height="487" src="assets/pigura-pelanggan.webp" alt="Dashboard Portal Pelanggan Pigura Matahari menampilkan status pesanan, katalog, dan sisa tagihan">
+                        <span class="cs-shot-cap"><span>Portal Pelanggan: Jelajah katalog, pemesanan bingkai, dan pelacakan status pesanan</span><span class="cs-shot-zoom">Perbesar</span></span>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="cs-block cs-outcome">
+                    <h4>Hasil dan Perkembangan</h4>
+                    <p>Berhasil dideploy <b>live di Railway</b> dengan konfigurasi keamanan produksi (CSP, HSTS, X-Frame-Options) serta dokumentasi kode, skema SQL, dan koleksi Postman lengkap di GitHub.</p>
+                  </div>
+                </div>
+                <div class="proj-links"><a class="btn" target="_blank" rel="noopener"
+                    href="https://pigura-matahari-app-production.up.railway.app">Lihat Demo Live</a> <a class="btn"
+                    target="_blank" rel="noopener" href="https://github.com/wandakh/pigura-matahari-kel6">Lihat Repository</a></div>
+              </div>
+              <div class="shot"><img loading="lazy" width="1010" height="487" src="assets/pigura-matahari.webp"
+                  alt="Dashboard Portal Pemilik Pigura Matahari menampilkan Ringkasan Bisnis dan rekapan keuangan"></div>
+            </article>
+            <article class="proj">
+              <div>
+                <div class="proj-progress"><span>PROYEK 02 / 04</span><span class="proj-progress-bar"><span
                       class="proj-progress-fill"></span></span><span class="proj-progress-pct">0%</span></div>
                 <p class="proj-ctx">Proyek PKL · PT Kinarya Selaras Solusi</p>
                 <h3>Visual Data</h3>
@@ -282,7 +347,7 @@
             </article>
             <article class="proj">
               <div>
-                <div class="proj-progress"><span>PROYEK 02 / 03</span><span class="proj-progress-bar"><span
+                <div class="proj-progress"><span>PROYEK 03 / 04</span><span class="proj-progress-bar"><span
                       class="proj-progress-fill"></span></span><span class="proj-progress-pct">0%</span></div>
                 <p class="proj-ctx">Arsitektur Basis Data · MySQL</p>
                 <h3>Catering Database</h3>
@@ -340,7 +405,7 @@
             </article>
             <article class="proj">
               <div>
-                <div class="proj-progress"><span>PROYEK 03 / 03</span><span class="proj-progress-bar"><span
+                <div class="proj-progress"><span>PROYEK 04 / 04</span><span class="proj-progress-bar"><span
                       class="proj-progress-fill"></span></span><span class="proj-progress-pct">0%</span></div>
                 <p class="proj-ctx">Tugas Kuliah · Product &amp; UI/UX Design</p>
                 <h3>Nugasin</h3>
@@ -451,15 +516,15 @@
       <dl>
         <div>
           <dt>Programming Languages</dt>
-          <dd><button type="button" class="tg tg-link" data-proj="Visual Data" aria-pressed="false" aria-label="PHP, dipakai di 1 proyek"><span>PHP</span><span class="tg-n" aria-hidden="true">1</span></button><button type="button" class="tg tg-link" data-proj="Catering Database" aria-pressed="false" aria-label="SQL, dipakai di 1 proyek"><span>SQL</span><span class="tg-n" aria-hidden="true">1</span></button><span class="tg">JavaScript</span></dd>
+          <dd><button type="button" class="tg tg-link" data-proj="Pigura Matahari|Visual Data" aria-pressed="false" aria-label="PHP, dipakai di 2 proyek"><span>PHP</span><span class="tg-n" aria-hidden="true">2</span></button><button type="button" class="tg tg-link" data-proj="Pigura Matahari|Catering Database" aria-pressed="false" aria-label="SQL, dipakai di 2 proyek"><span>SQL</span><span class="tg-n" aria-hidden="true">2</span></button><span class="tg">JavaScript</span></dd>
         </div>
         <div>
           <dt>Web Development</dt>
-          <dd><span class="tg">HTML5</span><span class="tg">CSS3</span><button type="button" class="tg tg-link" data-proj="Visual Data" aria-pressed="false" aria-label="Laravel, dipakai di 1 proyek"><span>Laravel</span><span class="tg-n" aria-hidden="true">1</span></button><button type="button" class="tg tg-link" data-proj="Visual Data" aria-pressed="false" aria-label="Bootstrap, dipakai di 1 proyek"><span>Bootstrap</span><span class="tg-n" aria-hidden="true">1</span></button><button type="button" class="tg tg-link" data-proj="Visual Data" aria-pressed="false" aria-label="Chart.js, dipakai di 1 proyek"><span>Chart.js</span><span class="tg-n" aria-hidden="true">1</span></button><span class="tg">Eloquent ORM</span></dd>
+          <dd><span class="tg">HTML5</span><span class="tg">CSS3</span><button type="button" class="tg tg-link" data-proj="Pigura Matahari|Visual Data" aria-pressed="false" aria-label="Laravel, dipakai di 2 proyek"><span>Laravel</span><span class="tg-n" aria-hidden="true">2</span></button><button type="button" class="tg tg-link" data-proj="Pigura Matahari" aria-pressed="false" aria-label="Tailwind CSS, dipakai di 1 proyek"><span>Tailwind CSS</span><span class="tg-n" aria-hidden="true">1</span></button><button type="button" class="tg tg-link" data-proj="Visual Data" aria-pressed="false" aria-label="Bootstrap, dipakai di 1 proyek"><span>Bootstrap</span><span class="tg-n" aria-hidden="true">1</span></button><button type="button" class="tg tg-link" data-proj="Visual Data" aria-pressed="false" aria-label="Chart.js, dipakai di 1 proyek"><span>Chart.js</span><span class="tg-n" aria-hidden="true">1</span></button><button type="button" class="tg tg-link" data-proj="Pigura Matahari" aria-pressed="false" aria-label="Vite, dipakai di 1 proyek"><span>Vite</span><span class="tg-n" aria-hidden="true">1</span></button><span class="tg">Eloquent ORM</span></dd>
         </div>
         <div>
           <dt>Database and Backend</dt>
-          <dd><button type="button" class="tg tg-link" data-proj="Visual Data|Catering Database" aria-pressed="false" aria-label="MySQL, dipakai di 2 proyek"><span>MySQL</span><span class="tg-n" aria-hidden="true">2</span></button><button type="button" class="tg tg-link" data-proj="Catering Database" aria-pressed="false" aria-label="ERD, dipakai di 1 proyek"><span>ERD</span><span class="tg-n" aria-hidden="true">1</span></button><button type="button" class="tg tg-link" data-proj="Catering Database" aria-pressed="false" aria-label="Normalisasi, dipakai di 1 proyek"><span>Normalisasi</span><span class="tg-n" aria-hidden="true">1</span></button><button type="button" class="tg tg-link" data-proj="Catering Database" aria-pressed="false" aria-label="Stored Procedure, dipakai di 1 proyek"><span>Stored Procedure</span><span class="tg-n" aria-hidden="true">1</span></button><button type="button" class="tg tg-link" data-proj="Catering Database" aria-pressed="false" aria-label="Trigger, dipakai di 1 proyek"><span>Trigger</span><span class="tg-n" aria-hidden="true">1</span></button><span class="tg">View</span><button type="button" class="tg tg-link" data-proj="Catering Database" aria-pressed="false" aria-label="Transaction, dipakai di 1 proyek"><span>Transaction</span><span class="tg-n" aria-hidden="true">1</span></button><span class="tg">RBAC</span><span class="tg">Migration dan Seeder</span></dd>
+          <dd><button type="button" class="tg tg-link" data-proj="Pigura Matahari|Visual Data|Catering Database" aria-pressed="false" aria-label="MySQL, dipakai di 3 proyek"><span>MySQL</span><span class="tg-n" aria-hidden="true">3</span></button><button type="button" class="tg tg-link" data-proj="Pigura Matahari" aria-pressed="false" aria-label="REST API (Sanctum), dipakai di 1 proyek"><span>REST API (Sanctum)</span><span class="tg-n" aria-hidden="true">1</span></button><button type="button" class="tg tg-link" data-proj="Catering Database" aria-pressed="false" aria-label="ERD, dipakai di 1 proyek"><span>ERD</span><span class="tg-n" aria-hidden="true">1</span></button><button type="button" class="tg tg-link" data-proj="Catering Database" aria-pressed="false" aria-label="Normalisasi, dipakai di 1 proyek"><span>Normalisasi</span><span class="tg-n" aria-hidden="true">1</span></button><button type="button" class="tg tg-link" data-proj="Pigura Matahari|Catering Database" aria-pressed="false" aria-label="Stored Procedure, dipakai di 2 proyek"><span>Stored Procedure</span><span class="tg-n" aria-hidden="true">2</span></button><button type="button" class="tg tg-link" data-proj="Pigura Matahari|Catering Database" aria-pressed="false" aria-label="Trigger, dipakai di 2 proyek"><span>Trigger</span><span class="tg-n" aria-hidden="true">2</span></button><button type="button" class="tg tg-link" data-proj="Pigura Matahari" aria-pressed="false" aria-label="View, dipakai di 1 proyek"><span>View</span><span class="tg-n" aria-hidden="true">1</span></button><button type="button" class="tg tg-link" data-proj="Catering Database" aria-pressed="false" aria-label="Transaction, dipakai di 1 proyek"><span>Transaction</span><span class="tg-n" aria-hidden="true">1</span></button><button type="button" class="tg tg-link" data-proj="Pigura Matahari|Visual Data" aria-pressed="false" aria-label="RBAC, dipakai di 2 proyek"><span>RBAC</span><span class="tg-n" aria-hidden="true">2</span></button><span class="tg">Migration dan Seeder</span></dd>
         </div>
         <div>
           <dt>UI/UX Design</dt>
@@ -512,7 +577,7 @@
         <ol class="fl-track" id="fl-track">
           <li class="fl-s on" data-i="0"><button type="button" class="fl-card" aria-label="Langkah 1: Landing"><span class="fl-tag">Landing</span><span class="fl-wf wf"><span class="wf-q"><strong>SELECT</strong> * <strong>FROM</strong> wanda <strong>WHERE</strong> status = <strong>'siap magang'</strong>;</span><span class="wf-h">Wanda<br>Khoirunnisa</span><span class="wf-btns"><u class="wf-b">Lihat Proyek</u><u class="wf-b g">Unduh CV</u></span></span></button></li>
           <li class="fl-arr" aria-hidden="true"></li>
-          <li class="fl-s" data-i="1"><button type="button" class="fl-card" aria-label="Langkah 2: Proyek"><span class="fl-tag">Proyek</span><span class="fl-wf wf"><span class="wf-h2">Portofolio</span><span class="wf-chips"><u class="on">Semua</u><u>Web</u><u>Database</u><u>UI/UX</u></span><span class="row wf-pr"><span><b>Visual Data</b><em></em><em class="s"></em><small>GitHub</small></span><span><b>Catering Database</b><em></em><em class="s"></em><small>GitHub</small></span><span><b>Nugasin</b><em></em><em class="s"></em><small>Figma</small></span></span></span></button></li>
+          <li class="fl-s" data-i="1"><button type="button" class="fl-card" aria-label="Langkah 2: Proyek"><span class="fl-tag">Proyek</span><span class="fl-wf wf"><span class="wf-h2">Portofolio</span><span class="wf-chips"><u class="on">Semua</u><u>Web</u><u>Database</u><u>UI/UX</u></span><span class="row wf-pr"><span><b>Pigura Matahari</b><em></em><em class="s"></em><small>Live</small></span><span><b>Visual Data</b><em></em><em class="s"></em><small>GitHub</small></span><span><b>Nugasin</b><em></em><em class="s"></em><small>Figma</small></span></span></span></button></li>
           <li class="fl-arr" aria-hidden="true"></li>
           <li class="fl-s" data-i="2"><button type="button" class="fl-card" aria-label="Langkah 3: Kontak"><span class="fl-tag">Kontak</span><span class="fl-wf wf"><span class="row wf-ct"><span><b>Temukan saya</b><span class="r">LinkedIn</span><span class="r">GitHub</span><span class="r">Email</span><span class="r">Unduh CV</span></span><span><b>Kirim pesan</b><em class="in">Nama</em><em class="in">Email</em><em class="in ta">Pesan</em><u class="wf-b">Kirim</u></span></span></span></button></li>
           <span class="fl-cur" id="fl-cur" aria-hidden="true">Pengunjung</span>

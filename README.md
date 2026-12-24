@@ -34,6 +34,7 @@ Website portofolio pribadi yang aku buat untuk menunjukkan proyek web, desain da
 
 | Proyek | Teknologi | Tautan |
 |---|---|---|
+| **Pigura Matahari**: sistem informasi operasional & portal pelanggan bengkel bingkai | Laravel 13, PHP 8.3, Tailwind CSS, MySQL, REST API Sanctum, Vite | [Demo Live](https://pigura-matahari-app-production.up.railway.app) · [GitHub](https://github.com/wandakh/pigura-matahari-kel6) |
 | **Visual Data**: monitoring & visualisasi data penjualan | Laravel, PHP, MySQL, Bootstrap, Chart.js | [GitHub](https://github.com/wandakh/visual-data/tree/rombak-v12) |
 | **Catering Database**: basis data layanan catering sehat | MySQL, DBeaver, phpMyAdmin, Laragon | [GitHub](https://github.com/wandakh/healthy-catering-database) |
 | **Nugasin**: manajemen tugas & pencegah burnout | Figma, FigJam | [Prototype & desain di Figma](https://www.figma.com/design/q1J5PwrZ7FQYCFnihoTZy5/Nugasin?node-id=0-1) |
