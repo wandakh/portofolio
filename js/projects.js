@@ -25,6 +25,7 @@
     let shotWrap = shotClone;
     const shotImg = shotClone && shotClone.querySelector('img');
     if (shotImg) {
+      shotImg.style.transform = '';
       const zoomBtn = document.createElement('button');
       zoomBtn.type = 'button';
       zoomBtn.className = 'pd-zoom';

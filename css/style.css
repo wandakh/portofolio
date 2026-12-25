@@ -3113,8 +3113,9 @@ body[data-m] #proyek .proj-track .proj-links :is(.more, .btn) { flex: 1 1 0 !imp
 }
 
 /* ===== Gambar seragam (rasio tetap) dan judul kartu seragam ===== */
-body[data-m] #proyek .proj-track .shot { box-sizing: border-box; flex: none; width: 100%; aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; padding: 14px }
-body[data-m] #proyek .proj-track .shot img { width: 100%; height: 100%; object-fit: contain }
+body[data-m] #proyek .proj-track .shot { box-sizing: border-box; flex: none; width: 100%; aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; padding: 0; background: #070D21 }
+body[data-m] #proyek .proj-track .shot::before, .proj-dialog .shot::before { display: none !important }
+body[data-m] #proyek .proj-track .shot img { width: 100%; height: 100%; object-fit: cover }
 body[data-m] #proyek .proj-track .proj h3 { font: 700 26px/1.15 "Space Grotesk", Inter, sans-serif; letter-spacing: -.02em; margin: 0 0 6px; transform: none !important }
 
 /* Interaksi dasar, offset navigasi melayang, kontras teks gelap, dan tata letak hero */
@@ -3176,8 +3177,9 @@ body[data-m] #proyek .proj-track .proj-ctx { margin: 0 0 6px; font: 600 12px/1.3
 .proj-dialog .pd-body .tg { background: #F4F6FC; border-color: rgba(15, 21, 54, .16); color: #0F1536 }
 
 .pd-zoom { all: unset; box-sizing: border-box; position: relative; display: block; width: 100%; border-radius: 16px; overflow: hidden; cursor: zoom-in }
-.pd-zoom .shot { margin: 0; border-radius: 16px; background: #E8ECF8; aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; padding: 14px }
-.pd-zoom .shot img { width: 100%; height: 100%; object-fit: contain; transition: transform .3s cubic-bezier(.2, .7, .2, 1) }
+body[data-m] #proyek .proj-dialog .pd-zoom .shot { margin: 0; border-radius: 16px; background: #070D21; aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; padding: 0; overflow: hidden }
+body[data-m] #proyek .proj-dialog .pd-zoom .shot img { width: 100%; height: 100%; object-fit: cover; transform: none !important; transition: scale .3s cubic-bezier(.2, .7, .2, 1) }
+body[data-m] #proyek .proj-dialog .pd-zoom:hover .shot img { scale: 1.03 }
 .pd-zoom:hover .shot img { transform: scale(1.03) }
 .pd-zoom:focus-visible { outline: 3px solid #2563EB; outline-offset: 3px }
 .pd-zoom-hint { position: absolute; right: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: rgba(15, 21, 54, .9); border: 1px solid rgba(255, 255, 255, .18); color: #FFFFFF; font: 600 12px/1 "JetBrains Mono", ui-monospace, monospace; pointer-events: none }
