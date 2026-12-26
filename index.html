@@ -64,26 +64,12 @@
       <div class="hero-copy" data-s=".06">
         <p class="q"><i>SELECT</i> * <i>FROM</i> wanda <i>WHERE</i> status = <b>'siap magang'</b>;</p>
         <h1><span>Wanda</span><span>Khoirunnisa</span></h1>
-        <p class="hero-lead">Web Developer (Laravel &amp; MySQL) dan UI/UX. Membangun aplikasi web dari arsitektur database yang rapi hingga antarmuka yang nyaman dipakai.</p>
-        <p class="hero-status"><span aria-hidden="true"></span>Terbuka untuk magang: Full Stack, Backend, atau UI/UX</p>
-        <div class="cta-row"><a class="hbtn p" href="#proyek">Lihat Proyek</a><a class="hbtn" href="assets/CV_Wanda_Khoirunnisa.pdf" download>Unduh CV</a></div>
+        <p class="hero-role" id="hero-role">Web Developer (Laravel &amp; MySQL) &amp; UI/UX Designer</p>
+        <p class="hero-lead" id="hero-lead">Membangun aplikasi web dari skema database MySQL yang terstruktur hingga antarmuka yang nyaman dipakai.</p>
+        <p class="hero-status"><span aria-hidden="true"></span><span class="hero-status-txt" id="hero-status-text">Terbuka untuk magang: Full Stack, Backend, atau UI/UX</span></p>
+        <div class="cta-row"><a class="hbtn p" href="#proyek">Lihat Proyek</a><a class="hbtn" href="assets/CV_Wanda_Khoirunnisa.pdf" download>Unduh CV</a><a class="hbtn hbtn-link" href="#kontak">Hubungi Saya</a></div>
       </div>
       <span class="scue" aria-hidden="true"><i></i></span>
-    </div>
-
-    <div class="art">
-      <div class="a-web">
-        <div class="win">
-          <div class="bar"><i></i><i></i><i></i><span>localhost:8000</span></div>
-          <pre><code>&lt;<span class="k">section</span> <span class="a">id</span>=<span class="s">"proyek"</span>&gt;
-  &lt;<span class="k">article</span> <span class="a">class</span>=<span class="s">"proj"</span>&gt;
-    &lt;<span class="k">h3</span>&gt;Visual Data&lt;/<span class="k">h3</span>&gt;
-    &lt;<span class="k">p</span>&gt;Laravel, MySQL, Chart.js&lt;/<span class="k">p</span>&gt;
-  &lt;/<span class="k">article</span>&gt;
-&lt;/<span class="k">section</span>&gt;</code></pre>
-        </div>
-        <p class="cap">Halaman ini dibangun dari HTML, CSS, dan JavaScript.</p>
-      </div>
     </div>
 
     <section id="tentang" data-label="Tentang" data-theme="dark">
@@ -231,7 +217,7 @@
         <div class="proj-carousel">
           <div class="proj-track" id="proj-track" tabindex="0" role="region"
             aria-label="Daftar proyek, geser ke samping">
-            <article class="proj">
+            <article class="proj" data-slug="pigura-matahari">
               <div>
                 <div class="proj-progress"><span>PROYEK 01 / 04</span><span class="proj-progress-bar"><span
                       class="proj-progress-fill"></span></span><span class="proj-progress-pct">0%</span></div>
@@ -250,6 +236,13 @@
                   <li>REST API Sanctum &amp; 171 tes</li>
                 </ul>
                 <p class="meta"><b>Peran:</b> Tech Lead &amp; Full Stack Developer (Auth, CRM, UI &amp; API)</p>
+                <div class="proj-cs">
+                  <p class="proj-cs-h">Technical Challenges &amp; Solutions</p>
+                  <dl class="proj-cs-list">
+                    <div><dt>Konsistensi stok &amp; tagihan</dt><dd>7 database triggers &amp; 4 stored procedures MySQL</dd></div>
+                    <div><dt>Akses 3 peran &amp; keamanan API</dt><dd>RBAC Laravel, Sanctum &amp; 171 automated tests</dd></div>
+                  </dl>
+                </div>
                 <p class="tgs" aria-label="Teknologi"><span class="tg">Laravel</span><span class="tg">PHP</span><span
                     class="tg">Tailwind CSS</span><span class="tg">MySQL</span><span class="tg">REST API</span><span
                     class="tg">Vite</span></p>
@@ -262,6 +255,37 @@
                   <div class="cs-block">
                     <h4>Latar Belakang dan Masalah</h4>
                     <p>Operasional bengkel dan galeri bingkai mencakup pesanan walk-in maupun daring (ukuran standar 4R–12R hingga custom), verifikasi pembayaran DP/QRIS, pemantauan stok bahan baku, pembelian ke distributor, hingga perawatan mesin. Pencatatan terpisah membuat status pesanan, sisa tagihan, dan arus kas sulit dipantau secara real-time.</p>
+                  </div>
+                  <div class="cs-block">
+                    <h4>Technical Challenges &amp; Solutions</h4>
+                    <div class="cs-table-wrap">
+                      <table class="cs-table">
+                        <thead>
+                          <tr>
+                            <th scope="col">Challenge</th>
+                            <th scope="col">Solution</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <th scope="row">Konsistensi stok &amp; sisa tagihan DP/QRIS</th>
+                            <td>Menempatkan validasi dan pembaruan stok maupun tagihan di level database (7 database triggers dan 4 stored procedures pada 20 tabel InnoDB) agar integritas data terjaga dari portal web maupun REST API.</td>
+                          </tr>
+                          <tr>
+                            <th scope="row">Hak akses 3 peran pengguna</th>
+                            <td>Menerapkan Role-Based Access Control (RBAC) berbasis middleware Laravel dengan ruang kerja terpisah untuk Pemilik, Karyawan, dan Pelanggan agar staf fokus pada antrean produksi tanpa akses laporan keuangan.</td>
+                          </tr>
+                          <tr>
+                            <th scope="row">Validasi transaksi &amp; pencegahan regresi</th>
+                            <td>Menulis 171 automated feature tests (PHPUnit) yang menguji alur pemesanan, verifikasi pembayaran, dan pembatasan akses setiap kali modul baru ditambahkan.</td>
+                          </tr>
+                          <tr>
+                            <th scope="row">Keamanan API &amp; rilis produksi</th>
+                            <td>Mengamankan endpoint dengan autentikasi token Laravel Sanctum lengkap dengan koleksi Postman, serta menerapkan header keamanan HTTP (CSP, HSTS, X-Frame-Options) sebelum deploy live di Vercel.</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
                   </div>
                   <div class="cs-block">
                     <h4>Pendekatan dan Keputusan Kunci</h4>
@@ -296,7 +320,7 @@
               <div class="shot"><img loading="lazy" width="1600" height="900" src="assets/pigura-matahari.webp"
                   alt="Mockup Dashboard Portal Pemilik dan Portal Karyawan Pigura Matahari"></div>
             </article>
-            <article class="proj">
+            <article class="proj" data-slug="visual-data">
               <div>
                 <div class="proj-progress"><span>PROYEK 02 / 04</span><span class="proj-progress-bar"><span
                       class="proj-progress-fill"></span></span><span class="proj-progress-pct">0%</span></div>
@@ -313,6 +337,13 @@
                   <li>Perhitungan margin</li>
                 </ul>
                 <p class="meta"><b>Peran:</b> Full Stack Developer</p>
+                <div class="proj-cs">
+                  <p class="proj-cs-h">Technical Challenges &amp; Solutions</p>
+                  <dl class="proj-cs-list">
+                    <div><dt>Rekap margin rawan keliru</dt><dd>Kalkulasi otomatis di backend &amp; grafik Chart.js</dd></div>
+                    <div><dt>Struktur kode versi PKL padat</dt><dd>Refactor terstruktur di branch rombak-v12</dd></div>
+                  </dl>
+                </div>
                 <p class="tgs" aria-label="Teknologi"><span class="tg">Laravel</span><span class="tg">PHP</span><span
                     class="tg">MySQL</span><span class="tg">Bootstrap</span><span class="tg">Chart.js</span></p>
                 <div class="cs-data" hidden>
@@ -324,6 +355,33 @@
                   <div class="cs-block">
                     <h4>Latar Belakang dan Masalah</h4>
                     <p>Pengelolaan data transaksi penjualan dan perhitungan margin perlu dipantau secara terpusat agar pelaporan lebih cepat dan minim kesalahan pencatatan manual. Dibutuhkan sistem internal yang aman sesuai hak akses pengguna dan mampu mengubah data tabel menjadi grafik yang mudah dibaca.</p>
+                  </div>
+                  <div class="cs-block">
+                    <h4>Technical Challenges &amp; Solutions</h4>
+                    <div class="cs-table-wrap">
+                      <table class="cs-table">
+                        <thead>
+                          <tr>
+                            <th scope="col">Challenge</th>
+                            <th scope="col">Solution</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <th scope="row">Rekap penjualan &amp; akurasi margin</th>
+                            <td>Menyatukan input transaksi dengan perhitungan margin otomatis di backend serta menampilkan tren lewat filter periode dan grafik Chart.js untuk mengurangi rekap manual di spreadsheet.</td>
+                          </tr>
+                          <tr>
+                            <th scope="row">Hak akses data penjualan internal</th>
+                            <td>Menerapkan autentikasi dan Role-Based Access Control (RBAC) agar pengelolaan transaksi dan pelaporan tetap terkendali sesuai peran.</td>
+                          </tr>
+                          <tr>
+                            <th scope="row">Keterbatasan struktur kode versi awal PKL</th>
+                            <td>Melakukan refactor terpisah di branch <code>rombak-v12</code> untuk merapikan pemisahan controller, validasi input, dan tampilan dashboard tanpa merusak riwayat versi PKL.</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
                   </div>
                   <div class="cs-block">
                     <h4>Pendekatan dan Keputusan Kunci</h4>
@@ -344,7 +402,7 @@
               <div class="shot"><img loading="lazy" width="1600" height="900" src="assets/visual-data.webp"
                   alt="Mockup Dashboard Visual Data menampilkan ringkasan performa dan tabel transaksi"></div>
             </article>
-            <article class="proj">
+            <article class="proj" data-slug="catering-database">
               <div>
                 <div class="proj-progress"><span>PROYEK 03 / 04</span><span class="proj-progress-bar"><span
                       class="proj-progress-fill"></span></span><span class="proj-progress-pct">0%</span></div>
@@ -361,6 +419,13 @@
                   <li>Business rules</li>
                 </ul>
                 <p class="meta"><b>Peran:</b> Database Design &amp; SQL Developer</p>
+                <div class="proj-cs">
+                  <p class="proj-cs-h">Technical Challenges &amp; Solutions</p>
+                  <dl class="proj-cs-list">
+                    <div><dt>Relasi alergi, gizi &amp; resep</dt><dd>Normalisasi ketat 12 entitas berelasi foreign key</dd></div>
+                    <div><dt>Risiko transaksi terpotong</dt><dd>Transaction management, stored procedure &amp; trigger</dd></div>
+                  </dl>
+                </div>
                 <p class="tgs" aria-label="Teknologi"><span class="tg">MySQL</span><span class="tg">DBeaver</span><span
                     class="tg">phpMyAdmin</span><span class="tg">Laragon</span></p>
                 <div class="cs-data" hidden>
@@ -372,6 +437,33 @@
                   <div class="cs-block">
                     <h4>Latar Belakang dan Masalah</h4>
                     <p>Layanan catering sehat memiliki alur data yang saling bergantung mulai dari paket menu, jadwal langganan, pesanan, hingga status transaksi. Tanpa struktur relasional yang ketat, risiko duplikasi data dan inkonsistensi status sangat tinggi ketika transaksi berjalan bersamaan.</p>
+                  </div>
+                  <div class="cs-block">
+                    <h4>Technical Challenges &amp; Solutions</h4>
+                    <div class="cs-table-wrap">
+                      <table class="cs-table">
+                        <thead>
+                          <tr>
+                            <th scope="col">Challenge</th>
+                            <th scope="col">Solution</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <th scope="row">Relasi alergi, target gizi, resep &amp; pengiriman</th>
+                            <td>Menormalisasi skema menjadi 12 entitas terhubung dengan foreign key ketat untuk mencegah duplikasi menu dan menjaga kecocokan bahan bagi pengguna beralergi.</td>
+                          </tr>
+                          <tr>
+                            <th scope="row">Validasi stok bahan saat pesanan masuk</th>
+                            <td>Menerapkan aturan bisnis di level database lewat stored procedure dan trigger agar pengecekan dan pembaruan stok berjalan otomatis.</td>
+                          </tr>
+                          <tr>
+                            <th scope="row">Perubahan data setengah jadi saat gagal</th>
+                            <td>Menggunakan transaction management agar rangkaian query pemesanan dan pengurangan stok dapat di-rollback utuh jika salah satu langkah gagal.</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
                   </div>
                   <div class="cs-block">
                     <h4>Pendekatan dan Keputusan Kunci</h4>
@@ -401,7 +493,7 @@
               <div class="shot"><img loading="lazy" width="1600" height="900" src="assets/catering-db.webp"
                   alt="Mockup SQL Stored Procedure dan Diagram ERD 12 entitas Catering Database"></div>
             </article>
-            <article class="proj">
+            <article class="proj" data-slug="nugasin">
               <div>
                 <div class="proj-progress"><span>PROYEK 04 / 04</span><span class="proj-progress-bar"><span
                       class="proj-progress-fill"></span></span><span class="proj-progress-pct">0%</span></div>
@@ -418,6 +510,13 @@
                   <li>Streak Tracking</li>
                 </ul>
                 <p class="meta"><b>Peran:</b> Product &amp; UI/UX Designer</p>
+                <div class="proj-cs">
+                  <p class="proj-cs-h">Design Challenges &amp; Solutions</p>
+                  <dl class="proj-cs-list">
+                    <div><dt>Deadline menumpuk picu burnout</dt><dd>Pisah layar Fokus Harian &amp; Burnout Guard</dd></div>
+                    <div><dt>Estimasi waktu sering meleset</dt><dd>Milestone Planner &amp; Review Statistik</dd></div>
+                  </dl>
+                </div>
                 <p class="tgs" aria-label="Teknologi"><span class="tg">Figma</span><span class="tg">FigJam</span></p>
                 <div class="cs-data" hidden>
                   <dl class="cs-facts">
@@ -428,6 +527,29 @@
                   <div class="cs-block">
                     <h4>Latar Belakang dan Masalah</h4>
                     <p>Banyak aplikasi pengelola tugas hanya berfokus pada daftar tenggat waktu tanpa memperhatikan kapasitas energi penggunanya. Mahasiswa yang menumpuk banyak tugas dalam satu minggu rentan mengalami kelelahan mental (burnout) meski secara teknis semua jadwal tercatat.</p>
+                  </div>
+                  <div class="cs-block">
+                    <h4>Design Challenges &amp; Solutions</h4>
+                    <div class="cs-table-wrap">
+                      <table class="cs-table">
+                        <thead>
+                          <tr>
+                            <th scope="col">Challenge</th>
+                            <th scope="col">Solution</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <th scope="row">Kewalahan melihat daftar deadline menumpuk</th>
+                            <td>Memisahkan layar Fokus Harian dari analisis mingguan serta menghadirkan Burnout Guard sebagai indikator kapasitas energi, bukan sekadar daftar tenggat merah yang memicu kecemasan.</td>
+                          </tr>
+                          <tr>
+                            <th scope="row">Kesulitan memperkirakan durasi tugas</th>
+                            <td>Menggabungkan Milestone Planner (pemecahan target besar menjadi langkah kecil) dengan layar Review &amp; Statistik (Ketepatan Estimasi dan Productivity Heatmap) agar pengguna belajar dari pola kerjanya.</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
                   </div>
                   <div class="cs-block">
                     <h4>Pendekatan dan Keputusan Kunci</h4>
@@ -509,32 +631,32 @@
     </section>
     <section id="keahlian" data-label="Keahlian" data-theme="dark">
       <h2>Keahlian</h2>
+      <p class="sk-hint">Klik keahlian bertanda jumlah proyek untuk langsung melihat penerapannya di portofolio. Angka menunjukkan jumlah proyek di situs ini, bukan tingkat kemahiran.</p>
       <dl>
         <div>
           <dt>Programming Languages</dt>
-          <dd><button type="button" class="tg tg-link" data-proj="Pigura Matahari|Visual Data" aria-pressed="false" aria-label="PHP, dipakai di 2 proyek"><span>PHP</span><span class="tg-n" aria-hidden="true">2</span></button><button type="button" class="tg tg-link" data-proj="Pigura Matahari|Catering Database" aria-pressed="false" aria-label="SQL, dipakai di 2 proyek"><span>SQL</span><span class="tg-n" aria-hidden="true">2</span></button><span class="tg">JavaScript</span></dd>
+          <dd><button type="button" class="tg tg-link" data-proj="Pigura Matahari|Visual Data" aria-pressed="false" aria-label="PHP, dipakai di 2 proyek"><span>PHP</span><span class="tg-n" aria-hidden="true">2 proyek</span></button><button type="button" class="tg tg-link" data-proj="Pigura Matahari|Catering Database" aria-pressed="false" aria-label="SQL, dipakai di 2 proyek"><span>SQL</span><span class="tg-n" aria-hidden="true">2 proyek</span></button><span class="tg">JavaScript</span></dd>
         </div>
         <div>
           <dt>Web Development</dt>
-          <dd><span class="tg">HTML5</span><span class="tg">CSS3</span><button type="button" class="tg tg-link" data-proj="Pigura Matahari|Visual Data" aria-pressed="false" aria-label="Laravel, dipakai di 2 proyek"><span>Laravel</span><span class="tg-n" aria-hidden="true">2</span></button><button type="button" class="tg tg-link" data-proj="Pigura Matahari" aria-pressed="false" aria-label="Tailwind CSS, dipakai di 1 proyek"><span>Tailwind CSS</span><span class="tg-n" aria-hidden="true">1</span></button><button type="button" class="tg tg-link" data-proj="Visual Data" aria-pressed="false" aria-label="Bootstrap, dipakai di 1 proyek"><span>Bootstrap</span><span class="tg-n" aria-hidden="true">1</span></button><button type="button" class="tg tg-link" data-proj="Visual Data" aria-pressed="false" aria-label="Chart.js, dipakai di 1 proyek"><span>Chart.js</span><span class="tg-n" aria-hidden="true">1</span></button><button type="button" class="tg tg-link" data-proj="Pigura Matahari" aria-pressed="false" aria-label="Vite, dipakai di 1 proyek"><span>Vite</span><span class="tg-n" aria-hidden="true">1</span></button><span class="tg">Eloquent ORM</span></dd>
+          <dd><span class="tg">HTML5</span><span class="tg">CSS3</span><button type="button" class="tg tg-link" data-proj="Pigura Matahari|Visual Data" aria-pressed="false" aria-label="Laravel, dipakai di 2 proyek"><span>Laravel</span><span class="tg-n" aria-hidden="true">2 proyek</span></button><button type="button" class="tg tg-link" data-proj="Pigura Matahari" aria-pressed="false" aria-label="Tailwind CSS, dipakai di 1 proyek"><span>Tailwind CSS</span><span class="tg-n" aria-hidden="true">1 proyek</span></button><button type="button" class="tg tg-link" data-proj="Visual Data" aria-pressed="false" aria-label="Bootstrap, dipakai di 1 proyek"><span>Bootstrap</span><span class="tg-n" aria-hidden="true">1 proyek</span></button><button type="button" class="tg tg-link" data-proj="Visual Data" aria-pressed="false" aria-label="Chart.js, dipakai di 1 proyek"><span>Chart.js</span><span class="tg-n" aria-hidden="true">1 proyek</span></button><button type="button" class="tg tg-link" data-proj="Pigura Matahari" aria-pressed="false" aria-label="Vite, dipakai di 1 proyek"><span>Vite</span><span class="tg-n" aria-hidden="true">1 proyek</span></button><span class="tg">Eloquent ORM</span></dd>
         </div>
         <div>
           <dt>Database and Backend</dt>
-          <dd><button type="button" class="tg tg-link" data-proj="Pigura Matahari|Visual Data|Catering Database" aria-pressed="false" aria-label="MySQL, dipakai di 3 proyek"><span>MySQL</span><span class="tg-n" aria-hidden="true">3</span></button><button type="button" class="tg tg-link" data-proj="Pigura Matahari" aria-pressed="false" aria-label="REST API (Sanctum), dipakai di 1 proyek"><span>REST API (Sanctum)</span><span class="tg-n" aria-hidden="true">1</span></button><button type="button" class="tg tg-link" data-proj="Catering Database" aria-pressed="false" aria-label="ERD, dipakai di 1 proyek"><span>ERD</span><span class="tg-n" aria-hidden="true">1</span></button><button type="button" class="tg tg-link" data-proj="Catering Database" aria-pressed="false" aria-label="Normalisasi, dipakai di 1 proyek"><span>Normalisasi</span><span class="tg-n" aria-hidden="true">1</span></button><button type="button" class="tg tg-link" data-proj="Pigura Matahari|Catering Database" aria-pressed="false" aria-label="Stored Procedure, dipakai di 2 proyek"><span>Stored Procedure</span><span class="tg-n" aria-hidden="true">2</span></button><button type="button" class="tg tg-link" data-proj="Pigura Matahari|Catering Database" aria-pressed="false" aria-label="Trigger, dipakai di 2 proyek"><span>Trigger</span><span class="tg-n" aria-hidden="true">2</span></button><button type="button" class="tg tg-link" data-proj="Pigura Matahari" aria-pressed="false" aria-label="View, dipakai di 1 proyek"><span>View</span><span class="tg-n" aria-hidden="true">1</span></button><button type="button" class="tg tg-link" data-proj="Catering Database" aria-pressed="false" aria-label="Transaction, dipakai di 1 proyek"><span>Transaction</span><span class="tg-n" aria-hidden="true">1</span></button><button type="button" class="tg tg-link" data-proj="Pigura Matahari|Visual Data" aria-pressed="false" aria-label="RBAC, dipakai di 2 proyek"><span>RBAC</span><span class="tg-n" aria-hidden="true">2</span></button><span class="tg">Migration dan Seeder</span></dd>
+          <dd><button type="button" class="tg tg-link" data-proj="Pigura Matahari|Visual Data|Catering Database" aria-pressed="false" aria-label="MySQL, dipakai di 3 proyek"><span>MySQL</span><span class="tg-n" aria-hidden="true">3 proyek</span></button><button type="button" class="tg tg-link" data-proj="Pigura Matahari" aria-pressed="false" aria-label="REST API (Sanctum), dipakai di 1 proyek"><span>REST API (Sanctum)</span><span class="tg-n" aria-hidden="true">1 proyek</span></button><button type="button" class="tg tg-link" data-proj="Catering Database" aria-pressed="false" aria-label="ERD, dipakai di 1 proyek"><span>ERD</span><span class="tg-n" aria-hidden="true">1 proyek</span></button><button type="button" class="tg tg-link" data-proj="Catering Database" aria-pressed="false" aria-label="Normalisasi, dipakai di 1 proyek"><span>Normalisasi</span><span class="tg-n" aria-hidden="true">1 proyek</span></button><button type="button" class="tg tg-link" data-proj="Pigura Matahari|Catering Database" aria-pressed="false" aria-label="Stored Procedure, dipakai di 2 proyek"><span>Stored Procedure</span><span class="tg-n" aria-hidden="true">2 proyek</span></button><button type="button" class="tg tg-link" data-proj="Pigura Matahari|Catering Database" aria-pressed="false" aria-label="Trigger, dipakai di 2 proyek"><span>Trigger</span><span class="tg-n" aria-hidden="true">2 proyek</span></button><button type="button" class="tg tg-link" data-proj="Pigura Matahari" aria-pressed="false" aria-label="View, dipakai di 1 proyek"><span>View</span><span class="tg-n" aria-hidden="true">1 proyek</span></button><button type="button" class="tg tg-link" data-proj="Catering Database" aria-pressed="false" aria-label="Transaction, dipakai di 1 proyek"><span>Transaction</span><span class="tg-n" aria-hidden="true">1 proyek</span></button><button type="button" class="tg tg-link" data-proj="Pigura Matahari|Visual Data" aria-pressed="false" aria-label="RBAC, dipakai di 2 proyek"><span>RBAC</span><span class="tg-n" aria-hidden="true">2 proyek</span></button><span class="tg">Migration dan Seeder</span></dd>
         </div>
         <div>
           <dt>UI/UX Design</dt>
-          <dd><button type="button" class="tg tg-link" data-proj="Nugasin" aria-pressed="false" aria-label="Figma, dipakai di 1 proyek"><span>Figma</span><span class="tg-n" aria-hidden="true">1</span></button><button type="button" class="tg tg-link" data-proj="Nugasin" aria-pressed="false" aria-label="FigJam, dipakai di 1 proyek"><span>FigJam</span><span class="tg-n" aria-hidden="true">1</span></button><span class="tg">Wireframing</span><span
+          <dd><button type="button" class="tg tg-link" data-proj="Nugasin" aria-pressed="false" aria-label="Figma, dipakai di 1 proyek"><span>Figma</span><span class="tg-n" aria-hidden="true">1 proyek</span></button><button type="button" class="tg tg-link" data-proj="Nugasin" aria-pressed="false" aria-label="FigJam, dipakai di 1 proyek"><span>FigJam</span><span class="tg-n" aria-hidden="true">1 proyek</span></button><span class="tg">Wireframing</span><span
               class="tg">Prototyping</span><span class="tg">User Flow</span><span class="tg">Responsive
               Design</span><span class="tg">Usability Evaluation</span></dd>
         </div>
         <div>
           <dt>Development and Design Tools</dt>
-          <dd><span class="tg">Git</span><span class="tg">GitHub</span><span class="tg">VS Code</span><button type="button" class="tg tg-link" data-proj="Catering Database" aria-pressed="false" aria-label="Laragon, dipakai di 1 proyek"><span>Laragon</span><span class="tg-n" aria-hidden="true">1</span></button><span class="tg">XAMPP</span><span class="tg">MySQL Workbench</span><button type="button" class="tg tg-link" data-proj="Catering Database" aria-pressed="false" aria-label="DBeaver, dipakai di 1 proyek"><span>DBeaver</span><span class="tg-n" aria-hidden="true">1</span></button><button type="button" class="tg tg-link" data-proj="Catering Database" aria-pressed="false" aria-label="phpMyAdmin, dipakai di 1 proyek"><span>phpMyAdmin</span><span class="tg-n" aria-hidden="true">1</span></button></dd>
+          <dd><span class="tg">Git</span><span class="tg">GitHub</span><span class="tg">VS Code</span><button type="button" class="tg tg-link" data-proj="Catering Database" aria-pressed="false" aria-label="Laragon, dipakai di 1 proyek"><span>Laragon</span><span class="tg-n" aria-hidden="true">1 proyek</span></button><span class="tg">XAMPP</span><span class="tg">MySQL Workbench</span><button type="button" class="tg tg-link" data-proj="Catering Database" aria-pressed="false" aria-label="DBeaver, dipakai di 1 proyek"><span>DBeaver</span><span class="tg-n" aria-hidden="true">1 proyek</span></button><button type="button" class="tg tg-link" data-proj="Catering Database" aria-pressed="false" aria-label="phpMyAdmin, dipakai di 1 proyek"><span>phpMyAdmin</span><span class="tg-n" aria-hidden="true">1 proyek</span></button></dd>
         </div>
       </dl>
-            <div class="sk-help">
-        <p class="sk-hint">Keahlian dengan angka bisa diklik. Angkanya adalah jumlah proyek di situs ini yang memakainya.</p>
+      <div class="sk-help">
         <div class="sk-out" id="sk-out" aria-live="polite"></div>
       </div>
     </section>
@@ -604,7 +726,6 @@
       </div>
       <div class="ct-stack">
         <div class="ct-card">
-          <div class="h-captcha" data-captcha="true"></div>
           <h3 class="ct-h">Kirim pesan</h3>
           <p class="ct-sub">Ada pertanyaan soal proyek atau peluang magang? Tulis di sini, pesanmu akan langsung terkirim ke email saya.</p>
           <form id="ct-form" novalidate>
@@ -622,6 +743,10 @@
             <label for="ct-pesan">Pesan</label>
             <textarea id="ct-pesan" name="pesan" rows="5" required aria-describedby="ct-pesan-e"></textarea>
             <p class="ct-err" id="ct-pesan-e" hidden></p>
+          </div>
+          <div class="ct-f ct-captcha">
+            <div class="h-captcha" data-captcha="true"></div>
+            <p class="ct-err" id="ct-captcha-e" hidden></p>
           </div>
           <button type="submit" class="ct-send">Kirim pesan</button>
           <p class="ct-status" id="ct-status" aria-live="polite"></p>

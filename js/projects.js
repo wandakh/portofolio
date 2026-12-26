@@ -224,43 +224,68 @@
   }).observe(tabsEl, { attributes: true, subtree: true, attributeFilter: ['aria-selected'] });
 })();
 
-/* A: pemilih role di hero menyaring proyek dan menyorot peran */
+/* Penyesuaian urutan proyek dan headline hero otomatis via parameter ?role=dev atau ?role=ux */
 (() => {
-  const roles = document.querySelector('.roles');
-  const q = document.querySelector('.q');
-  const note = document.getElementById('roles-note');
-  const cell = document.querySelector('.res tr td');
-  if (!roles || !q || !note || !cell || typeof Q === 'undefined') return;
-  const rm = { get matches() { return !!(window.MOTION && window.MOTION.reduced()); } };
-  const btns = [...roles.querySelectorAll('button')];
-  const base = cell.textContent;
-  const terms = { web: 'Web development', db: 'desain database', ux: 'UI/UX' };
-  const names = { web: 'Web', db: 'Database', ux: 'UI/UX' };
+  const track = document.getElementById('proj-track');
+  if (!track) return;
 
-  const syncUI = r => {
-    btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.role === r));
-    cell.innerHTML = r ? base.replace(terms[r], '<mark class="rh">' + terms[r] + '</mark>') : base;
-    if (r) {
-      const n = document.querySelectorAll('.proj:not([hidden])').length;
-      note.innerHTML = 'Proyek disaring ke <b>' + names[r] + '</b> (' + n + '). <button type="button" class="roles-go">Lihat proyek</button>';
-      note.hidden = false;
-    } else { note.hidden = true; note.textContent = ''; }
+  const ORDER = {
+    dev: ['pigura-matahari', 'visual-data', 'catering-database', 'nugasin'],
+    ux: ['nugasin', 'pigura-matahari', 'visual-data', 'catering-database']
   };
-  const apply = r => {
-    q.innerHTML = r ? Q[r] : Q.db;
-    q.style.animation = 'none'; void q.offsetWidth; q.style.animation = '';
-    const chip = document.querySelector('.chips button[data-f="' + (r || 'all') + '"]');
-    if (chip && chip.getAttribute('aria-pressed') !== 'true') chip.click();
-    syncUI(r);
+  const COPY = {
+    dev: {
+      role: 'Web Developer (Laravel, PHP & MySQL)',
+      lead: 'Membangun aplikasi web full stack, REST API Sanctum, dan arsitektur database MySQL yang teruji dan rapi.',
+      status: 'Terbuka untuk magang: Web, Backend, atau Full Stack Developer',
+      cv: 'assets/CV_Wanda_Khoirunnisa_WebDev.pdf',
+      q: typeof Q !== 'undefined' ? Q.db : null
+    },
+    ux: {
+      role: 'UI/UX & Product Designer (Figma & Web)',
+      lead: 'Merancang user flow, wireframe, prototype interaktif di Figma, dan antarmuka web yang siap diimplementasikan tim developer.',
+      status: 'Terbuka untuk magang: UI/UX atau Product Designer',
+      cv: 'assets/CV_Wanda_Khoirunnisa_UIUX.pdf',
+      q: typeof Q !== 'undefined' ? Q.ux : null
+    }
   };
-  btns.forEach(b => b.addEventListener('click', () => apply(b.getAttribute('aria-pressed') === 'true' ? null : b.dataset.role)));
-  note.addEventListener('click', e => {
-    if (!e.target.closest('.roles-go')) return;
-    const tab = document.getElementById('tab-proyek');
-    if (tab && tab.getAttribute('aria-selected') !== 'true') tab.click();
-    document.getElementById('proyek').scrollIntoView({ behavior: rm.matches ? 'auto' : 'smooth' });
-  });
-  document.querySelectorAll('.chips button').forEach(c => c.addEventListener('click', () => syncUI(terms[c.dataset.f] ? c.dataset.f : null)));
+
+  const applyFocus = mode => {
+    const key = mode === 'ux' ? 'ux' : 'dev';
+    const cards = [...track.querySelectorAll('.proj')];
+    const bySlug = Object.fromEntries(cards.map(c => [c.dataset.slug, c]));
+    ORDER[key].forEach(slug => { if (bySlug[slug]) track.appendChild(bySlug[slug]); });
+
+    const ordered = [...track.querySelectorAll('.proj')];
+    const total = String(ordered.length).padStart(2, '0');
+    ordered.forEach((card, i) => {
+      const label = card.querySelector('.proj-progress > span:first-child');
+      if (label) label.textContent = 'PROYEK ' + String(i + 1).padStart(2, '0') + ' / ' + total;
+    });
+
+    const c = COPY[key];
+    const heroRole = document.getElementById('hero-role');
+    const heroLead = document.getElementById('hero-lead');
+    const heroStatus = document.getElementById('hero-status-text');
+    const heroQ = document.querySelector('.hero .q');
+    if (heroRole) heroRole.textContent = c.role;
+    if (heroLead) heroLead.textContent = c.lead;
+    if (heroStatus) heroStatus.textContent = c.status;
+    if (heroQ && c.q) heroQ.innerHTML = c.q;
+    if (c.cv) {
+      document.querySelectorAll('a[href$="CV_Wanda_Khoirunnisa.pdf"]').forEach(a => a.setAttribute('href', c.cv));
+    }
+
+    track.scrollTo({ left: 0, behavior: 'auto' });
+    dispatchEvent(new Event('resize'));
+  };
+
+  const rawParam = (new URLSearchParams(location.search).get('role') || '').toLowerCase();
+  if (rawParam === 'ux' || rawParam === 'uiux' || rawParam === 'design') {
+    applyFocus('ux');
+  } else if (rawParam === 'dev' || rawParam === 'web' || rawParam === 'backend') {
+    applyFocus('dev');
+  }
 })();
 
 /* Tab Proyek/Sertifikat dan filter dijadikan satu baris */
